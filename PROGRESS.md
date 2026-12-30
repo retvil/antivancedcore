@@ -44,3 +44,8 @@
 - P3 (302e972): 22 dead .spec + 3 orphaned docs/ui_*.png removed; backslashed PowerShell literals rawified in all 10 engines (tools/rawify_detect_strings.py, REV-020). -818 lines.
 - P0+P1 earlier (73e290e): remove_selected(selected, cfg) fix, idempotent start_session, watchdog dev path.
 - Full suite: 22 passed, 0 regressions; all engines import clean under -W error::DeprecationWarning.
+
+## 2026-12-30: E5 (gen_brand_entries) - final pre-push item
+- tools/gen_brand_entries.py: single template -> 20 per-brand entry points (main.py / main_extended.py x 10 brands); --check mode wired into CI so hand-edits that drift an entry point fail the build (REV-023).
+- Raw-ified two leftover non-raw docstrings (brand.py base_dir, products_detect._product_roots) - suite now reports 0 warnings.
+- Full suite: 22 passed, 0 warnings. All 20 entry points in sync. Ready for push.
