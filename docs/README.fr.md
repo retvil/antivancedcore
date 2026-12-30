@@ -9,7 +9,7 @@
 ## ✨ Ce qu'il fait
 
 - 🧪 **Détecte les vecteurs de détournement** — valeurs par défaut du navigateur installées par le fournisseur, clés du registre de redirection de recherche, tâches de démarrage, services et marqueurs de « consentement » du moteur de recherche, chez 10 fournisseurs du marché asiatique (Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group).
-- 🧹 **Les supprime avec sauvegarde** — chaque session de suppression écrit d'abord une sauvegarde complète (clés du registre, tâches, fichiers) ; une seule clic la restaure.
+- 🧹 **Les supprime avec sauvegarde** — chaque session de suppression écrit d'abord une sauvegarde complète (clés du registre, tâches, fichiers) ; un seul clic la restaure.
 - 🔒 **Verrouille le moteur de recherche par défaut** — applique une stratégie d'entreprise Windows (SearchFilter `HKLM`) pour qu'un update du fournisseur ne puisse pas récupérer silencieusement la barre de recherche.
 - 👁️ **Watchdog optionnel** — une tâche planifiée quotidienne réapplique la stratégie ; une mise à jour nocturne du fournisseur ne gagnera pas la course aux armements.
 - 📄 **Rapports & exclusions** — exportez un rapport d'audit complet ; tout ce qui reste décoché devient une exclusion permanente, automatiquement décochée aux scans suivants.
@@ -61,7 +61,7 @@ Chaque dossier de marque contient son moteur `<brand>_detect.py`, une `BrandConf
 
 ## 🛡️ Modèle de sécurité
 
-- 💾 **Sauvegarde avant suppression** — le registre, les tâches planifiées et les fichiers sont instantanément copiés dans un dossier de sauvegarde ; **Restaurer** réimporte l'ensemble.
+- 💾 **Sauvegarde avant suppression** — le registre, les tâches planifiées et les fichiers sont d'abord copiés dans un dossier de sauvegarde ; **Restaurer** réimporte l'ensemble.
 - 🚫 **Aucune télémétrie** — l'application ne contacte jamais l'extérieur ; l'appel réseau unique est la vérification optionnelle de la release GitHub.
 - 🔐 **Privilèges administrateur uniquement pour la stratégie** — le scan fonctionne sans admin ; les actions sur le registre/stratégie nécessitent un administrateur.
 - 🏠 **Strictement local** — tout l'état vit sous `%APPDATA%\AntiVancedCore\` (sauvegardes, exclusions, rapports).
@@ -77,7 +77,7 @@ python build_all.py baidu qq        # marques sélectionnées uniquement
 python build_all.py --extended       # points d'entrée de l'édition EXTENDED
 python build_all.py --multi         # EXE multi-marques unifié
 python verify_build.py --skip-gui   # smoke-test de chaque EXE de dist/
-python -m pytest tests/ -q          # 16 tests : parité i18n + câblage des marques
+python -m pytest tests/ -q          # 20 tests : parité i18n + câblage des marques
 ```
 
 ## 📊 Changelog · 🤝 Support

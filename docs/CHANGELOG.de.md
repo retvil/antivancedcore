@@ -37,15 +37,15 @@
 - 🏗️ **Monorepo-Grundlage** — ein geteilter Kern (`antivancedcore/`) plus ein dünner Marken-Wrapper pro Brand unter `brands/`; ersetzt die früheren 10 separaten GitHub-Forks als einzige Quelle der Wahrheit.
 - 🏷️ **Alle 10 Marken an Bord** — Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group, jede mit einem `BrandConfig`-getriebenen Engine.
 - 🧪 **Marken-Verkabelungstests** — `test_brand.py` validiert Konfiguration und Detect-Modul jeder Marke; `test_core_wiring.py` führt den echten Scan für alle 10 Marken × 2 Profile aus.
-- 💾 **Backup & Wiederherstellung** — jede Entfernungssitzung nimmt zuerst ein Backup; mit einem Klick werden Registrierungstasten, Tasks und Dateien zurückimportiert.
+- 💾 **Backup & Wiederherstellung** — jede Entfernungssitzung nimmt zuerst ein Backup; mit einem Klick werden Registry-Schlüssel, Tasks und Dateien zurückimportiert.
 - 🛡️ **Ausnahmen** — unmarkierte Einträge kommen auf eine dauerhafte Ausnahmeliste und werden bei zukünftigen Scans automatisch abgewählt.
-- 👁️ **Watchdog** — optionale tägliche Task, die die Suchrichtlinie erneut anwendet, damit der Anbieter-Update nicht gewinnen kann.
+- 👁️ **Watchdog** — optionale tägliche Task, die die Suchrichtlinie erneut anwendet, damit das Anbieter-Update nicht gewinnen kann.
 - 📄 **Berichtsexport** — ein vollständiger Scan/Entfernungsbericht wird als Datei exportiert, für Audit oder Support.
 
 - 🌍 **i18n** — GUI in 12 Sprachen lokalisiert, Schlüsselvollständigkeit durch Tests gesichert.
 ## [0.9.0] - 2026-11-20
 
-- 🔧 Fixed-EXE-Behebungen: Auflösung des Marken-Detect-Moduls und qualifizierte Kern-Imports, damit jeder PyInstaller-Build eigenständig funktioniert.
+- 🔧 Fixed-EXE-Behebungen: Auflösung des Marken-Detect-Moduls und qualifizierte Kern-Importe, damit jeder PyInstaller-Build eigenständig funktioniert.
 - 📚 README mit vollständigen Build- und Release-Anleitungen (`build_all.py`, `verify_build.py`, Editionstabelle) erweitert.
 - 🏭 Marken-EXE-Builds: 10 Marken-Logos + CI/Release-GitHub-Workflows.
 

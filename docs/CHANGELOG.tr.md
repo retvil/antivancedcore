@@ -27,7 +27,7 @@
 
 ### 🔧 Düzeltmeler
 
-- 10-marka çekirdek yeniden yapılandırması tamamlanır: marka sarmalayıcıları ve paylaşılan çekirdek arasında 10 latent çalışma zamanı hatası bulunur ve düzeltilir.
+- 10-marka çekirdek yeniden yapılandırması tamamlandı: marka sarmalayıcıları ve paylaşılan çekirdek arasında 10 latent çalışma zamanı hatası bulundu ve düzeltildi.
 - Tutarlılık denetleyicileri (`tools/check_core_detect_calls.py`, `check_detect_constants.py`, `check_finding_coverage.py`) kalıcı bir konuma taşınıp CI'a bağlanır.
 
 ## 🚀 [1.0.0] - 2026-11-20

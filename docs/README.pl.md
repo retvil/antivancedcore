@@ -27,7 +27,7 @@ antivancedcore.exe --list-engines      # wyświetl dołączone silniki marek
 
 Istnieją też EXE per marka (`baidu-vanced.exe`, …) — zobacz [tabelę marek](#-marki) poniżej.
 
-### CLI (nielotniczy, Intune)
+### CLI (nieinteraktywny, Intune)
 
 ```
 antivancedcore.exe --brand baidu --scan-only
@@ -44,7 +44,7 @@ Jedna baza kodu, dwa punkty wejścia per marka:
 
 ## 🧩 Marki
 
-| dir | detect module | Archived fork |
+| dir | moduł detect | Fork archiwalny |
 |---|---|---|
 | baidu | `baidu_detect` | retvil/AntiBaiduVanced |
 | sogou | `sogou_detect` | retvil/AntiSogouVanced |
@@ -61,12 +61,12 @@ Każdy katalog marki zawiera silnik `<brand>_detect.py`, `BrandConfig` ze wszyst
 
 ## 🛡️ Model bezpieczeństwa
 
-- 💾 **Kopia zapasowa przed usunięciem** — rejestr, zadania zaplanowane i pliki są zapisywane do folderu kopii zapasowej; **Przywróć** zaimportowuje wszystko.
+- 💾 **Kopia zapasowa przed usunięciem** — rejestr, zadania zaplanowane i pliki są zapisywane do folderu kopii zapasowej; **Przywróć** zaimportuje wszystko.
 - 🚫 **Brak telemetrii** — aplikacja nigdy nie dzwoni do domu; jedynym wywołaniem sieciowym jest opcjonalna kontrola wersji GitHub.
 - 🔐 **Uprawnienia administratora tylko dla polityki** — skan działa bez administratora; operacje rejestru/polityki wymagają administratora.
 - 🏠 **Tylko lokalnie** — cały stan znajduje się pod `%APPDATA%\AntiVancedCore\` (kopie zapasowe, wykluczenia, raporty).
 
-Pełna filozofia: [O projekcie](ABOUT.md) · Pomoc i zgłoszenia błędów: [Współpraca](SUPPORT.md)
+Pełna filozofia: [O projekcie](ABOUT.md) · Pomoc i zgłoszenia błędów: [Wsparcie](SUPPORT.md)
 
 ## 💻 Budowanie ze źródła
 
@@ -77,15 +77,15 @@ python build_all.py baidu qq        # tylko wybrane marki
 python build_all.py --extended       # punkty wejścia edycji EXTENDED
 python build_all.py --multi         # zjednoczony EXE wielomarkowy
 python verify_build.py --skip-gui   # test dymny każdego EXE w dist/
-python -m pytest tests/ -q          # 16 testów: spójność i18n + podpięcie marek
+python -m pytest tests/ -q          # 20 testów: spójność i18n + podpięcie marek
 ```
 
-## 📊 Historia zmian · 🤝 Współpraca
+## 📊 Historia zmian · 🤝 Wsparcie
 
 - [Historia zmian](../CHANGELOG.md) — każda wersja, wszystkie 12 języków.
-- [Współpraca](SUPPORT.md) — szablon zgłoszenia błędu, przewodnik „czy zepsułem swój system?".
+- [Wsparcie](SUPPORT.md) — szablon zgłoszenia błędu, przewodnik „czy zepsułem swój system?".
 - [O projekcie](ABOUT.md) — czym to jest, dlaczego 10 forków stało się jednym repozytorium.
 
 ## 📝 Licencja
 
-MIT — zobacz [LICENSE](LICENSE).
+MIT — zobacz [LICENSE](../LICENSE).

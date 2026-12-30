@@ -1,83 +1,83 @@
-# 🤝 Support & Feedback
+# 🤝 支持与反馈
 
 [🇬🇧 English](docs/SUPPORT.md) | [🇷🇺 Русский](SUPPORT.ru.md) | [🇺🇦 Українська](SUPPORT.uk.md) | [🇰🇿 Қазақша](SUPPORT.kk.md) | [🇩🇪 Deutsch](SUPPORT.de.md) | [🇫🇷 Français](SUPPORT.fr.md) | [🇪🇸 Español](SUPPORT.es.md) | [🇯🇵 日本語](SUPPORT.ja.md) | [🇵🇱 Polski](SUPPORT.pl.md) | [🇹🇷 Türkçe](SUPPORT.tr.md) | **[🇨🇳 中文](SUPPORT.zh.md)** | [🇹🇼 繁體中文](SUPPORT.zh-TW.md)
 
-## 📮 How to get help
+## 📮 如何获取帮助
 
-There is no paid support channel. The maintainer answers issue reports in this repository:
+没有付费支持渠道。维护者会在此仓库中回复 issue 报告：
 
-- **Open an issue** on [github.com/retvil/antivancedcore](https://github.com/retvil/antivancedcore/issues) — use the template below.
-- **Attach the GUI report** — the "Export report" button produces a complete record of the scan/removal. Include it for any bug report.
-- **Attach the log** — see "Where is the log?" below.
+- **开一个 issue** — 在 [github.com/retvil/antivancedcore](https://github.com/retvil/antivancedcore/issues) 上开 issue，使用下方模板。
+- **附上 GUI 报告** — “导出报告”按钮会生成扫描/移除操作的完整记录。任何 bug 报告都请附上。
+- **附上日志** — 见下方“日志在哪里？”。
 
-No issue will be acted on without at least one of: the exported report, or the log excerpt. Both are in the template.
+没有导出报告或日志摘录（至少其一），issue 不会被处理。两者都在模板里。
 
-## 📝 Bug-report template (paste into your issue)
+## 📝 Bug 报告模板（粘贴到你的 issue 中）
 
 ```
 --- APP ---
-antivancedcore version:      (menu About / release)
-Windows version:            (Settings > System > About)
-Admin rights during run:    yes / no
+antivancedcore 版本:         (菜单 About / release)
+Windows 版本:               (设置 > 系统 > 关于)
+运行时是否具有管理员权限:   是 / 否
 
---- WHAT HAPPENED ---
-Steps to reproduce:
-1. 
-2. 
+--- 发生了什么 ---
+复现步骤:
+1.
+2.
 
-What you expected:
-What actually happened:
+你期望的结果:
+实际发生的结果:
 
---- EVIDENCE ---
-Exported report attached:   yes / no   (Export report button)
-Log excerpt attached:       yes / no
-Error text (verbatim):      "..."
+--- 证据 ---
+已附上导出的报告:          是 / 否   (导出报告按钮)
+已附上日志摘录:            是 / 否
+错误文本（原样）:          "..."
 ```
 
-## 🛟 "Did I break my system?" — restore guide
+## 🛟 “我把系统搞坏了吗？” — 恢复指南
 
-The app is designed to be **fully reversible** for everything it removes.
+本应用对其移除的所有内容设计为**完全可逆**。
 
-1. **Open the app** — any edition, any brand.
-2. Click **Restore backup** (in the Maintenance section).
-3. Confirm — the app re-imports the last backup session: registry keys, scheduled tasks, and files are restored exactly as they were.
+1. **打开应用** — 任意版本，任意品牌。
+2. 点击 **恢复备份**（在“维护”部分）。
+3. 确认 — 应用会重新导入上一个备份会话：注册表键、计划任务和文件将按原样恢复。
 
-If the GUI is unusable, restore manually from the backup folder:
+如果 GUI 无法使用，请从备份文件夹手动恢复：
 
 ```
 %APPDATA%\AntiVancedCore\backup\<session>\
 ```
 
-Each session contains an `.reg` import, a task-restore script, and the original files. Run them in order.
+每个会话包含一个 `.reg` 导入、任务恢复脚本和原始文件。按顺序运行。
 
-**What is NOT reversible:** items you explicitly confirmed for permanent deletion in the consent dialog (cloud-disk user files, IME history, cookies, antivirus exclusions). Those are gone by design — the confirmation exists so you know which category you're in.
+**不可逆的内容：** 你在确认对话框中明确确认为永久删除的项目（云盘用户文件、IME 历史、cookies、杀毒软件排除项）。这些是设计上就要被删除的 — 确认环节的存在是为了让你清楚自己处于哪个类别。
 
-## ❓ FAQ
+## ❓ 常见问题
 
-**Does the app phone home?**
-No. No telemetry, no auto-update downloads. The only network request is the optional "new version available" check you can turn off; everything else is local.
+**应用会联网“回家”吗？**
+不会。没有遥测，没有自动更新下载。唯一的网络请求是可选项的“有新版本可用”检查，可以关闭；其他全部本地运行。
 
-**Why do some actions fail without admin?**
-Scanning, reporting, and the exclusion list work as a normal user. Registry clean-up and the enterprise search policy write to `HKLM`, which requires administrator. Run the EXE as admin for the full feature set.
+**为什么有些操作没有管理员权限会失败？**
+扫描、报告导出和排除列表以普通用户身份即可工作。注册表清理和企业搜索策略写入 `HKLM`，需要管理员权限。要使用完整功能集，请以管理员身份运行 EXE。
 
-**Will the vendor's next update bring the hijack back?**
-Without the watchdog, yes — a vendor update can re-register its vectors. Enable **Watchdog** (Maintenance section) to re-apply your search policy daily; that's what it's for.
+**供应商的下一次更新会让劫持卷土重来吗？**
+没有看门狗的话会 — 供应商更新可以重新注册其向量。启用 **Watchdog**（维护部分）可每天重新应用你的搜索策略；这就是它的用途。
 
-**Can I use it on Windows 10?**
-Yes, Windows 10 and 11 are supported. The enterprise-policy mechanism is the same on both.
+**我能在 Windows 10 上使用吗？**
+可以，支持 Windows 10 和 11。企业策略机制在两个系统上相同。
 
-**My language is missing from the picker.**
-The GUI ships 12 languages. If yours isn't there, open an issue with a sample of your preferred strings and it will be added.
+**我的语言不在选择器里。**
+GUI 附带 12 种语言。如果你的语言不在其中，开一个 issue 附上你偏好的字符串示例，会被添加。
 
-**Is this a virus-removal tool?**
-No. It removes *hijack vectors* (browser defaults, search redirects, policy locks). It does not scan for or remove malware. For that use a dedicated AV/EDR.
+**这是病毒查杀工具吗？**
+不是。它移除的是*劫持向量*（浏览器默认设置、搜索重定向、策略锁），不扫描或查杀恶意软件。那请用专用 AV/EDR。
 
-## 🗂️ Where is the log / report?
+## 🗂️ 日志 / 报告在哪里？
 
-- **Exported report** — choose a save path when you click "Export report"; it's a plain-text record of the session.
-- **App log** — `%APPDATA%\AntiVancedCore\log.txt` (rotated).
-- **Backups** — `%APPDATA%\AntiVancedCore\backup\`.
+- **导出报告** — 点击“导出报告”时选择保存路径；它是会话的纯文本记录。
+- **应用日志** — `%APPDATA%\AntiVancedCore\log.txt`（滚动）。
+- **备份** — `%APPDATA%\AntiVancedCore\backup\`。
 
-## ⚖️ Legal note
+## ⚖️ 法律声明
 
-This tool modifies system policies on your own machine at your request. Enterprise-policy writes are standard Windows administration. Use on machines you own or administer. The archived per-brand forks (see the [README](../../README.md) table) are preserved for history; all active development and support happen here.
+本工具按你的请求在你自己的机器上修改系统策略。企业策略写入属于标准 Windows 管理操作。仅在你自有或管理的机器上使用。归档的按品牌 fork（见 [README](../../README.md) 表格）保留以存历史；所有活跃开发与支持都在此处进行。

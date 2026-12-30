@@ -7,10 +7,10 @@
 Es gibt keinen kostenpflichtigen Support-Kanal. Der Maintainer beantwortet Issue-Berichte in diesem Repository:
 
 - **Issue öffnen** auf [github.com/retvil/antivancedcore](https://github.com/retvil/antivancedcore/issues) — verwende die Vorlage unten.
-- **GUI-Bericht anhängen** — die „Export report"-Knopf erzeugt eine vollständige Aufzeichnung des Scans/der Entfernung. In jeden Bug-Bericht aufnehmen.
+- **GUI-Bericht anhängen** — der „Export report"-Knopf erzeugt eine vollständige Aufzeichnung des Scans/der Entfernung. In jeden Bug-Bericht aufnehmen.
 - **Log anhängen** — siehe „Wo ist das Log?" unten.
 
-Ohne mindestens eines davon wird kein Issue bearbeitet: der exportierte Bericht oder der Log-Auszug. Beide stehen in der Vorlage.
+Ohne mindestens eines davon wird kein Issue bearbeitet: den exportierten Bericht oder den Log-Auszug. Beide stehen in der Vorlage.
 
 ## 📝 Bug-Berichtsvorlage (in dein Issue kopieren)
 

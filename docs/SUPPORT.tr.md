@@ -10,7 +10,7 @@
 - **GUI raporunu ekleyin** — "Raporu dışa aktar" düğmesi tarama/kaldırmanın tam kaydını üretir. Her hata raporuna ekleyin.
 - **Logu ekleyin** — aşağıdaki "Log nerede?" bölümüne bakın.
 
-İthal edilmemiş bir issue'ya işlenmez: dışa aktarılan rapor veya log çıkarımı en az biri olmadan; her ikisi de şablonda var.
+Hiçbir issue, dışa aktarılan rapor veya log çıkarımı olmadan işlenmez; ikisinden en az biri şart — her ikisi de şablonda var.
 
 ## 📝 Hata raporu şablonu (issueunuza yapıştırın)
 
@@ -50,7 +50,7 @@ GUI kullanılamazsa, yedek klasöründen manuel olarak geri yükleyin:
 
 Her oturum bir `.reg` içe aktarma, görev-geri-yükleme betiği ve orijinal dosyaları içerir. Sırayla çalıştırın.
 
-**GERİ ALINAMAYAN:** onay diyaloğunda kalıcı silinmesini açıkça onayladığınız öğeler (bulut disk kullanıcı dosyaları, IME geçmişi, çerezler, antivirüs hariç tutmaları). Bunlar tasarımı gereği gidiyor — onay, hangi kategoride olduğunuzu bilmen için var.
+**GERİ ALINAMAYAN:** onay diyaloğunda kalıcı silinmesini açıkça onayladığınız öğeler (bulut disk kullanıcı dosyaları, IME geçmişi, çerezler, antivirüs hariç tutmaları). Bunlar tasarımı gereği gidiyor — onay, hangi kategoride olduğunuzu bilmeniz için var.
 
 ## ❓ SSS
 
@@ -74,7 +74,7 @@ Hayır. *Ele geçirme vektörlerini* (tarayıcı varsayılanları, arama yönlen
 
 ## 🗂️ Log / rapor nerede?
 
-- **Dışa aktarılan rapor** — "Raporu dışa aktar"a bastığınızda bir kaydetme yolu seçin; oturunun düz metin kaydına dönüşür.
+- **Dışa aktarılan rapor** — "Raporu dışa aktar"a bastığınızda bir kaydetme yolu seçin; oturumun düz metin kaydıdır.
 - **Uygulama logu** — `%APPDATA%\AntiVancedCore\log.txt` (rotasyonlu).
 - **Yedekler** — `%APPDATA%\AntiVancedCore\backup\`.
 

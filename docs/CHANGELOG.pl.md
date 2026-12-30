@@ -27,7 +27,7 @@
 
 ### 🔧 Poprawiono
 
-- Ukończono refaktoryzację rdzenia 10 marek: znaleziono i naprawiono ukryte błędy czaszenia rozrzucone po sarmułkach marek i wspólnym rdzeniu.
+- Ukończono refaktoryzację rdzenia 10 marek: znaleziono i naprawiono ukryte błędy czasu działania rozrzucone po sarmułkach marek i wspólnym rdzeniu.
 - Kontrolki spójności (`tools/check_core_detect_calls.py`, `check_detect_constants.py`, `check_finding_coverage.py`) przeniesiono do stabilnego miejsca i wpięto do CI.
 
 ## 🚀 [1.0.0] - 2026-11-20

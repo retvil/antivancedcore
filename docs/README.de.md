@@ -8,9 +8,9 @@
 
 ## ✨ Was es leistet
 
-- 🧪 **Erkennt Hijack-Vektoren** — vom Anbieter installierte Browser-Standardwerte, Such-Redirect-Registrierungstasten, Autostart-Einträge, Dienste und Suchanbieter-„Consent"-Marker bei 10 Anbietern aus dem asiatischen Markt (Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group).
+- 🧪 **Erkennt Hijack-Vektoren** — vom Anbieter installierte Browser-Standardwerte, Such-Redirect-Registrierungsschlüssel, Autostart-Einträge, Dienste und Suchanbieter-„Consent"-Marker bei 10 Anbietern aus dem asiatischen Markt (Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group).
 - 🧹 **Entfernt sie mit Backup** — jede Entfernungssitzung schreibt zuerst ein komplettes Backup (Registrierungstasten, Tasks, Dateien); mit einem Klick ist alles wiederhergestellt.
-- 🔒 **Sperren den Standardsuchanbieter fest** — wendet eine Windows-Unternehmensrichtlinie (`HKLM` SearchFilter) an, damit der Updater des Anbieters die Suchleiste nicht still zurückerobern kann.
+- 🔒 **Sperren den Standardsuchanbieter fest** — wendet eine Windows-Unternehmensrichtlinie (SearchFilter `HKLM`) an, damit der Updater des Anbieters die Suchleiste nicht still zurückerobern kann.
 - 👁️ **Optionaler Watchdog** — ein täglicher geplanter Task wendet die Richtlinie erneut an; ein nächtlicher Anbieter-Update kann den Wettrüsten nicht gewinnen.
 - 📄 **Berichte & Ausnahmen** — ein vollständiger Audit-Bericht kann exportiert werden; alles, was unmarkiert bleibt, wird zur dauerhaften Ausnahme und wird bei zukünftigen Scans automatisch abgewählt.
 

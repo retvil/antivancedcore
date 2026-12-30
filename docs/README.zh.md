@@ -25,7 +25,7 @@ antivancedcore.exe                     # 统一 EXE: 运行时挑选任意品牌
 antivancedcore.exe --list-engines      # 列出捆绑的品牌引擎
 ```
 
-Per-brand EXEs (`baidu-vanced.exe`, …) also exist — see the [Brand table](#-brands) below。
+每个品牌的 EXE（`baidu-vanced.exe` 等）同样存在 — 见下方的品牌表格。
 
 ### CLI (非交互式，Intune)
 
@@ -40,7 +40,7 @@ python brands/baidu/main.py --help
 单代码库，每个品牌两个入口：
 
 - **VANCED** (`main.py`) — 品牌的浏览器和搜索劫持向量。
-- **EXTENDED** (`main_extended.py`) — VANCED 做的一切，再加上品牌的绑定产品（邮件客户端、云驱动、商店、本地数据目录）。
+- **EXTENDED** (`main_extended.py`) — VANCED 做的一切，再加上品牌的捆绑产品（邮件客户端、云盘、商店、本地数据目录）。
 
 ## 🧩 品牌
 
@@ -66,7 +66,7 @@ python brands/baidu/main.py --help
 - 🔐 **仅策略需要管理员权限** — 扫描无需管理员；注册表/策略操作需要管理员
 - 🏠 **全部本地** — 所有状态都驻留在 `%APPDATA%\AntiVancedCore\`（备份、排除、报告）
 
-完整哲学：[关于](docs/ABOUT.md) · 帮助 & 错误报告：[支持](docs/SUPPORT.md)
+完整哲学：[关于](ABOUT.md) · 帮助 & 错误报告：[支持](SUPPORT.md)
 
 ## 💻 源码构建
 
@@ -77,13 +77,13 @@ python build_all.py baidu qq        # 仅选定的品牌
 python build_all.py --extended      # EXTENDED 版本入口
 python build_all.py --multi         # 统一多品牌 EXE
 python verify_build.py --skip-gui   # 在 dist/ 中的每个 EXE 进行烟雾测试
-python -m pytest tests/ -q          # 16 个测试：i18n parity + 品牌布线
+python -m pytest tests/ -q          # 20 个测试：i18n 一致性 + 品牌接线
 ```
 
-## 📊 更改日志 · 🤝 支持
+## 📊 更新日志 · 🤝 支持
 
-- [Changelog](CHANGELOG.md) — 每个发行版，全部 12 种语言。
-- [Support](docs/SUPPORT.md) — bug-report template, "did I break my system?" guide.
-- [About](docs/ABOUT.md) — 这是什么，为什么 10 个分叉变成了一个 repo.
+- [更新日志](../CHANGELOG.md) — 每个版本，全部 12 种语言。
+- [支持](SUPPORT.md) — bug 报告模板，"我搞砸系统了吗？"指南。
+- [关于](ABOUT.md) — 这是什么，为什么 10 个分支变成了一个仓库。
 
-MIT — see [LICENSE](LICENSE).
+MIT — 参见 [LICENSE](../LICENSE)。

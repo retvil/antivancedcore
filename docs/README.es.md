@@ -77,7 +77,7 @@ python build_all.py baidu qq        # solo marcas seleccionadas
 python build_all.py --extended       # puntos de entrada de la edición EXTENDED
 python build_all.py --multi         # EXE multi-marcas unificado
 python verify_build.py --skip-gui   # smoke-test de cada EXE en dist/
-python -m pytest tests/ -q          # 16 tests: paridad i18n + cableado de marcas
+python -m pytest tests/ -q          # 20 tests: paridad i18n + cableado de marcas
 ```
 
 ## 📊 Changelog · 🤝 Support

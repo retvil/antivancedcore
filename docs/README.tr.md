@@ -25,7 +25,7 @@ antivancedcore.exe                     # birleşik EXE: çalışırken 10 markad
 antivancedcore.exe --list-engines      # gömülü marka motorlarını listeleyin
 ```
 
-Marka başına EXE'ler de var (`baidu-vanced.exe`, …) — aşağıdaki [Marka tablosuna](#-markalar) bakın.
+Marka bazlı EXE'ler (`baidu-vanced.exe`, …) da mevcut — aşağıdaki [Marka tablosu](#-markalar) bölümüne bakın.
 
 ### CLI (etkileşimsiz, Intune)
 
@@ -44,7 +44,7 @@ Tek kod tabanı, her marka için iki giriş noktası:
 
 ## 🧩 Markalar
 
-| dir | detect module | Archived fork |
+| dir | algılama modülü | Arşivlenmiş fork |
 |---|---|---|
 | baidu | `baidu_detect` | retvil/AntiBaiduVanced |
 | sogou | `sogou_detect` | retvil/AntiSogouVanced |
@@ -61,8 +61,8 @@ Her marka dizini, `<brand>_detect.py` motoru, tüm marka sabitlerini içeren bir
 
 ## 🛡️ Güvenlik modeli
 
-- 💾 **Silmeden önce yedekle** — kayıt defteri, planlanmış görevler ve dosyalar yedek klasörüne anımsatılır; **Yeniden yükle** hepsini yeniden içe aktarır.
-- 🚫 **Telemetri yok** — uygulama asla "dışarı aramamaz"; tek ağ çağrısı opsiyonel GitHub sürüm kontrolüdür.
+- 💾 **Silmeden önce yedekle** — kayıt defteri, planlanmış görevler ve dosyalar yedek klasörüne kopyalanır; **Yeniden yükle** hepsini yeniden içe aktarır.
+- 🚫 **Telemetri yok** — uygulama asla dışarı arama yapmaz; tek ağ çağrısı opsiyonel GitHub sürüm kontrolüdür.
 - 🔐 **Yalnızca politika için yönetici yetkisi** — tarama yönetici olmadan çalışır; kayıt defteri/politika işlemleri yönetici gerektirir.
 - 🏠 **Yalnızca yerel** — tüm durum `%APPDATA%\AntiVancedCore\` altında yaşar (yedekler, hariç tutmalar, raporlar).
 
@@ -77,7 +77,7 @@ python build_all.py baidu qq        # yalnızca seçili markalar
 python build_all.py --extended       # EXTENDED edisyon giriş noktaları
 python build_all.py --multi         # birleşik çoklu-marka EXE
 python verify_build.py --skip-gui   # dist/ içindeki her EXE için duman testi
-python -m pytest tests/ -q          # 16 test: i18n eşitliği + marka bağlantıları
+python -m pytest tests/ -q          # 20 test: i18n eşitliği + marka bağlantıları
 ```
 
 ## 📡 Sürüm geçmişi · 🤝 Destek
@@ -88,4 +88,4 @@ python -m pytest tests/ -q          # 16 test: i18n eşitliği + marka bağlant�
 
 ## 📝 Lisans
 
-MIT — bkz. [LICENSE](LICENSE).
+MIT — bkz. [LICENSE](../LICENSE).

@@ -1,53 +1,53 @@
-# ℹ️ About AntiVancedCore
+# ℹ️ AntiVancedCore について
 
 [🇬🇧 English](docs/ABOUT.md) | [🇷🇺 Русский](ABOUT.ru.md) | [🇺🇦 Українська](ABOUT.uk.md) | [🇰🇿 Қазақша](ABOUT.kk.md) | [🇩🇪 Deutsch](ABOUT.de.md) | [🇫🇷 Français](ABOUT.fr.md) | [🇪🇸 Español](ABOUT.es.md) | **[🇯🇵 日本語](ABOUT.ja.md)** | [🇵🇱 Polski](ABOUT.pl.md) | [🇹🇷 Türkçe](ABOUT.tr.md) | [🇨🇳 中文](ABOUT.zh.md) | [🇹🇼 繁體中文](ABOUT.zh-TW.md)
 
-## What is "Vanced" in this context
+## 「Vanced」とは（本プロジェクトの文脈では）
 
-"Vanced" here means *un-vancing* a vendor's defaults back to your choice. Ten Asian-market software vendors (Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group) install or upgrade their browsers, search toolbars, and "search redirect" components that:
+本プロジェクトでの「Vanced」とは、ベンダーが設定した既定値を*打ち消し（un-vancing）*、利用者の選択に戻すことです。アジア市場の 10 社のソフトウェアベンダー（Baidu、Sogou、2345、UCWeb、Naver、Kakao、QQ、WeChat、Tencent Video、Mail.ru/VK Group）は、それぞれ自社のブラウザ・検索ツールバー・「検索リダイレクト」コンポーネントをインストールまたはアップグレードしますが、これらは以下を行います。
 
-- rewrite your **default search engine** to their own,
-- register **browser-default and Start-menu hijack vectors**,
-- install **scheduled tasks & services** that re-apply the hijack after reboots,
-- leave **consent markers & local data dirs** that keep the hijack alive across updates.
+- **既定の検索エンジン**を自社製に書き換える
+- **ブラウザ既定・スタートメニューへの乗っ取り（hijack）ベクトル**を登録する
+- リブート後に乗っ取りを再適用するための**タスクスケジューラ & サービス**をインストールする
+- 更新を跨っても乗っ取りが持続する**コンセンツマーカー & ローカルデータディレクトリ**を残す
 
-AntiVancedCore finds all of that, removes it cleanly, and **hard-locks** the default search engine with a Windows enterprise policy so the vendor's next update can't silently win it back.
+AntiVancedCore はこれらすべてを検出し、きれいに削除したうえで、Windows の企業ポリシー（enterprise policy）により既定の検索エンジンを**ハードロック**し、ベンダーの次の更新で静かに書き戻されることを防ぎます。
 
-## Why 10 brands in one repo
+## なぜ 10 ブランドを単一リポジトリで管理するのか
 
-Originally this project was **10 separate GitHub forks** (one per brand), each a copy-paste of the same core with brand constants swapped. That meant 10× the maintenance for one codebase and 10× the bug surface. In November 2026 all forks were archived and development moved here, into a single monorepo:
+当初、本プロジェクトは **10 個の独立した GitHub フォーク**（1 ブランド 1 個）でした。各フォークは同じコアをブランド定数の差し替えだけで複製したコピーであり、1 つのコードベースに対して 10 倍のメンテナンスコストと 10 倍のバグ発現箇所（bug surface）という状態でした。2026 年 11 月に全フォークをアーカイブし、開発は単一のモノレポ（本リポジトリ）へ統合されました。
 
-- `antivancedcore/` — the brand-agnostic core: engines, policies, backup, exclusions, restore, updater, watchdog, product-detection, profiles, reporting, CLI, GUI, and 12-language translations — all driven by a `BrandConfig`.
-- `brands/<name>/` — one thin wrapper per brand: its detect engine + `BrandConfig` constants + the two entry points (VANCED / EXTENDED).
-- `tools/` — consistency checkers that prove the core↔detect contract holds for every brand on every change.
+- `antivancedcore/` — ブランド非依存のコア：エンジン、ポリシー、バックアップ、除外、復元、アップデータ、ワッチドッグ（watchdog）、製品検出、プロファイル、レポート、CLI、GUI、12 言語対応の翻訳。すべて `BrandConfig` で駆動されます。
+- `brands/<name>/` — ブランドごとに薄いラッパー 1 個：そのブランドの detect エンジン + `BrandConfig` 定数 + 2 つのエントリーポイント（VANCED / EXTENDED）。
+- `tools/` — 一貫性チェッカー：core↔detect の契約（contract）がすべてのブランド・すべての変更に対して成り立つことを証明します。
 
-One codebase, two editions (VANCED / EXTENDED), ten brands, twelve languages — and a single unified multi-brand EXE you can carry in your pocket.
+1 つのコードベース、2 つのエディション（VANCED / EXTENDED）、10 ブランド、12 言語——そしてポケットに入る単一の統合マルチブランド EXE。
 
-## Design principles
+## 設計原則
 
-| Principle | What it means in practice |
+| 原則 | 実際の意味 |
 |---|---|
-| **Local-only** | No telemetry, no auto-update downloads, no data leaving your machine. The only network call is the optional GitHub release check you trigger yourself. |
-| **Backup before delete** | Every removal session first snapshots the registry keys, scheduled tasks, and files it is about to touch. One click restores all of it. |
-| **Admin rights only for policy** | Scan & report run as a normal user. Only the enterprise-policy write and the registry clean-up need administrator. |
-| **Exclusions, not force** | Anything you uncheck in the selection dialog becomes a persistent exclusion — future scans respect it automatically instead of nagging. |
-| **Watchdog, optional** | A daily scheduled task that re-applies your search policy is opt-in. No hidden tasks are left behind if you turn it off. |
-| **Consent-first for personal data** | Items that carry user data (cloud-disk files, IME history, cookies, AV exclusions) always get an explicit "delete permanently?" confirmation before anything is removed. |
+| **完全ローカル** | テレメトリーなし、自動更新のダウンロードなし、マシン外へのデータ送信なし。ネットワーク通信は、利用者が手動でトリガーする任意の GitHub リリース確認のみです。 |
+| **削除前にバックアップ** | すべての削除セッションでは、対象になるレジストリキー・タスクスケジューラ・ファイルをまずスナップショットします。1 クリックですべて復元できます。 |
+| **管理者権限はポリシー書き込みのみ** | スキャンとレポートは通常ユーザー権限で実行できます。管理者権限が必要なのは、企業ポリシーの書き込みとレジストリクリーニングのみです。 |
+| **強制ではなく除外（exclusion）** | 選択ダイアログでチェックを外した項目は永続的な除外として登録されます。以降のスキャンでは自動的に尊重され、督促表示（nagging）は行いません。 |
+| **ワッチドッグは任意（opt-in）** | 検索ポリシーを毎日再適用するタスクスケジューラは任意の opt-in 機能です。無効にすると隠れたタスクが残ることはありません。 |
+| **個人データはコンセンツ優先** | ユーザーデータを保持する項目（クラウドディスクのファイル、IME 履歴、Cookie、AV 除外設定）は、削除前に必ず「完全に削除しますか？」という明示的な確認を行います。 |
 
-## How it works under the hood
+## 内部の仕組み
 
-1. **Detect** — the brand's `<brand>_detect.py` engine walks its known vectors (registry keys, `HKLM/HKCU` startup & Run entries, scheduled tasks, services, Appx packages, DNS overrides, consent prefixes) and emits a list of findings.
-2. **Backup** — `backup.py` snapshots everything the selected findings reference into `%APPDATA%\AntiVancedCore\backup\<session>\`.
-3. **Remove** — findings are deleted; anything the user unchecked joins the exclusion list instead.
-4. **Policy** — `policies.py` writes the `HKLM` enterprise search-filter policy for the chosen engine; the optional watchdog re-applies it daily.
-5. **Report** — a full, exportable record of what was found, what was removed, and what was skipped — your audit trail.
+1. **検出（Detect）** — ブランドごとの `<brand>_detect.py` エンジンが既知のベクトル（レジストリキー、`HKLM/HKCU` のスタートアップ・Run エントリ、タスクスケジューラ、サービス、Appx パッケージ、DNS 上書き、コンセンツプレフィックス）を走査し、検出結果（findings）のリストを出力します。
+2. **バックアップ** — `backup.py` が選択した findings が参照するすべてを `%APPDATA%\AntiVancedCore\backup\<session>\` にスナップショットします。
+3. **削除** — findings を削除します。ユーザーがチェックを外したものは除外リストに登録されます。
+4. **ポリシー** — `policies.py` が選択したエンジン用の `HKLM` 企業ポリシー（検索フィルタ）を書き込みます。任意のワッチドッグがこれを毎日再適用します。
+5. **レポート** — 何を検出したか、何を削除したか、何をスキップしたかの完全でエクスポート可能な記録——つまり監査証跡（audit trail）です。
 
-## Where your data lives
+## データの保存先
 
-All local state (backups, exclusions, reports, the last backup session for restore) lives under:
+すべてのローカル状態（バックアップ、除外設定、レポート、復元用の最終バックアップセッション）は以下に保存されます。
 
 ```
 %APPDATA%\AntiVancedCore\
 ```
 
-No registry, no network, no cloud. Delete that folder and the app is back to factory state.
+レジストリもネットワークもクラウドも使用しません。このフォルダを削除すると、アプリは工場出荷状態（factory state）に戻ります。

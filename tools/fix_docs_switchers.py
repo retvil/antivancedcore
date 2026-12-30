@@ -19,7 +19,7 @@ DOCS_DIR = ROOT / "docs"
 
 # canonical flag pairs (regional-indicator letters), in LANG_DISPLAY_NAMES order
 # A=1F1E6 B=1F1E7 E=1F1EA F=1F1EB G=1F1EC R=1F1F7 T=1F1F9 U=1F1FA W=1F1FC
-ORDER = ["en", "ru", "uk", "kk", "de", "fr", "es", "pl", "tr", "zh", "ja", "zh-TW"]
+ORDER = ["en", "ru", "uk", "kk", "de", "fr", "es", "ja", "pl", "tr", "zh", "zh-TW"]
 FLAGS = {
     "en": "\U0001F1EC\U0001F1E7",   # GB
     "ru": "\U0001F1F7\U0001F1FA",   # RU
