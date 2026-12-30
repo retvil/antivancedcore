@@ -14,7 +14,7 @@
 - 👁️ **Таңдалмалы watchdog** — күнделікті жоспарланған тапсырма саясатты қайта қолданады; саттың түндегі жаңартуы қарулану жарысын жеңе алмайды.
 - 📄 **Есептер және ерекшелендіру** — толық аудит есебін экспорттай аласыз; белгіленбеген нәрселер тұрақты ерекшелендірілуге айналады, болашақ скандаларда автоматты түрде алынады.
 
-## 📖 Қалай қолдану керек
+## 🚀 Қалай қолдану
 
 Дайын бінарлар: [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -68,24 +68,63 @@ python brands/baidu/main.py --help
 
 Толық философия: [About](ABOUT.md) · Көмек және баг-хаттар: [Support](SUPPORT.md)
 
+## ❓ Жиі қойылатын сұрақтар
+
+**С: Иске қосу үшін әкімші құқықтары керек пе?**
+Ж: Жоқ. Сканалау және есептерді экспорттау қарапайым пайдаланушы ретінде істейді. Тек кәсіпорын саясатын жазу және тіркелгіні тазалау әкімшіні қажет етеді. Толық функционал үшін EXE-ні әкімші ретінде іске қосыңыз.
+
+**С: Саттың келесі жаңартуы тартып алуды қайта әкеле ме?**
+Ж: Watchdog-сіз — иә, саттың жаңартуы өз векторларын қайта тіркеуі мүмкін. **Watchdog-ты** (Maintenance бөлімі) қосып, іздеу саясатын күн сайын қайта қолдануға мүмкіндік беріңіз; ол сол үшін ғана қажет.
+
+**С: Бірдеңе қателессе, жүйе қорғалған ба?**
+Ж: Иә — әр жоя сессиясы алдымен резервтік көшірме жасайды. **Backup-ты қалпына келтіру** соңғы сессияның тіркелгі кілттерін, жоспарланған тапсырмаларын және файлдарын қайта импорттайды. Қолмен қалпына келтіру жолы үшін [Support](SUPPORT.md) қараңыз.
+
+**С: Ол сыртқа дерек жібер ме?**
+Ж: Жоқ. Телеметрия және автожаңарту жоқ. Жалғыз желілік сұраныс — бәрін елемеуге немесе өшіруге болатын «жаңа нұсқа бар» тексеруі.
+
+**С: 11- брендті қоса аламын ба?**
+Ж: Иә. `brands/<name>/`-ті `BrandConfig` және `<name>_detect.py` қозғалтқышымен жасап, `load_all_brands()`, `pyproject.toml` және құрастыру скриптілерінде тіркеңіз — ядро өзгермейді.
+
+## 📥 Орнату
+
+**Дайын EXE (үлкен):** [releases](https://github.com/retvil/antivancedcore/releases) даялыңыз — `antivancedcore.exe` (барлық 10 бренд) немесе нақты бренд үшiн `baidu-vanced.exe` т.б.
+
+**Пайда болған кодтан (әзірлеушілер / Intune):**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 Көз қосымшадан құрастыру
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # барлық 10 бренд -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # таңдалған брендтер ғана
-python build_all.py --extended       # EXTENDED нұсқасының енгізу нүктелері
+python build_all.py --extended      # EXTENDED нұсқасының енгізу нүктелері
 python build_all.py --multi         # жалпы көп бренд EXE
 python verify_build.py --skip-gui   # dist/ ішіндегі әр EXE-ге түтіндеулік тест
-python -m pytest tests/ -q          # 20 тест: i18n теңдігі + бренд қосылуы
+python -m pytest tests/ -q          # 22 тест: i18n теңдігі + бренд қосылуы
 ```
 
-## 📊 Changelog · 🤝 Support
+## 🤝 Үлес қосу
 
-- [Changelog](CHANGELOG.md) — әр реліз, барлық 12 тіл.
-- [Support](SUPPORT.md) — баг-хат үлгісі, «мен жүйемді бұздым ба?» нұсқауы.
-- [About](ABOUT.md) — бұл не және 10 форк бір репозиторий болғаны үшін.
+- Багалар мен функция сұрауларын [GitHub Issues](https://github.com/retvil/antivancedcore/issues) арқылы хабарлаңыз
+- Аудармалар — `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` және `antivancedcore/translations.py`
+- Жаңа брендтерді (`BrandConfig` + анықтау қозғалтқышы) немесе жаңа скандалау векторларын ұсыныңыз
 
-## 📝 Лицензия
+## 👤 Автор және қолдау
+
+**Алекс "Nod33Eset" Мясоедов** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Қолдау және баг-хаттар:** [қолдау нұсқауы](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Changelog
+
+[Changelog](../CHANGELOG.md) — әр реліз, барлық 12 тіл.
+
+## 📄 Лицензия
 
 MIT — [LICENSE](LICENSE) көріңіз.

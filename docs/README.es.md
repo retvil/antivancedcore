@@ -14,7 +14,7 @@
 - 👁️ **Watchdog opcional** — una tarea programada diaria vuelve a aplicar la política; la actualización nocturna del proveedor no puede ganar la carrera armamentista.
 - 📄 **Informes y exclusiones** — exporta un informe de auditoría completo; todo lo que dejes desmarcado se convierte en una exclusión persistente, desmarcada automáticamente en escaneos futuros.
 
-## 📖 Cómo usarlo
+## 🚀 Cómo usarlo
 
 Binarios precompilados: [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -68,24 +68,63 @@ Cada directorio de marca contiene su motor `<brand>_detect.py`, un `BrandConfig`
 
 Filosofía completa: [About](ABOUT.md) · Ayuda e informes de errores: [Support](SUPPORT.md)
 
+## ❓ FAQ
+
+**P: ¿Necesito permisos de administrador para ejecutarlo?**
+R: No. El escaneo y la exportación de informes funcionan como un usuario normal. Solo la escritura de la política de empresa y la limpieza del registro requieren administrador. Ejecuta el EXE como administrador para el conjunto completo de funciones.
+
+**P: ¿La próxima actualización del proveedor hará que el secuestro regrese?**
+R: Sin el watchdog, sí — una actualización del proveedor puede volver a registrar sus vectores. Activa el **Watchdog** (sección Mantenimiento) para volver a aplicar tu política de búsqueda cada día; para eso está.
+
+**P: ¿Está protegido mi sistema si algo sale mal?**
+R: Sí — cada sesión de eliminación toma primero un respaldo. **Restaurar respaldo** vuelve a importar las claves de registro, tareas programadas y archivos de la última sesión. Ver [Support](SUPPORT.md) para la ruta de restauración manual.
+
+**P: ¿Contacta el exterior (phone home)?**
+R: No. No hay telemetría ni actualización automática. La única solicitud de red es la verificación opcional de «nueva versión disponible», que puedes ignorar o desactivar.
+
+**P: ¿Puedo añadir una 11.ª marca?**
+R: Sí. Añade un `brands/<name>/` con un `BrandConfig` y un motor `<name>_detect.py`, regístralo en `load_all_brands()`, `pyproject.toml` y los scripts de build — el núcleo no cambia.
+
+## 📥 Instalación
+
+**EXE precompilado (recomendado):** descárgalo desde [releases](https://github.com/retvil/antivancedcore/releases) — `antivancedcore.exe` (las 10 marcas) o un `baidu-vanced.exe` por marca, …
+
+**Desde el código fuente (desarrolladores / Intune):**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 Compilar desde el código fuente
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # las 10 marcas -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # solo marcas seleccionadas
-python build_all.py --extended       # puntos de entrada de la edición EXTENDED
+python build_all.py --extended      # puntos de entrada de la edición EXTENDED
 python build_all.py --multi         # EXE multi-marcas unificado
 python verify_build.py --skip-gui   # smoke-test de cada EXE en dist/
-python -m pytest tests/ -q          # 20 tests: paridad i18n + cableado de marcas
+python -m pytest tests/ -q          # 22 tests: paridad i18n de docs + cableado de marcas
 ```
 
-## 📊 Changelog · 🤝 Support
+## 🤝 Contribuir
 
-- [Changelog](../CHANGELOG.md) — cada release, los 12 idiomas.
-- [Support](SUPPORT.md) — plantilla de informe de errores, guía de «¿rompí mi sistema?».
-- [About](ABOUT.md) — qué es esto y por qué 10 forks se convirtieron en un solo repositorio.
+- Informa errores / solicitudes de funciones vía [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+- Aporta traducciones a `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` y `antivancedcore/translations.py`
+- Propón nuevas marcas (un `BrandConfig` + motor detect) o nuevos vectores de escaneo
 
-## 📝 Licencia
+## 👤 Autor y soporte
+
+**Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Soporte e informes de errores:** [guía de soporte](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Changelog
+
+[Changelog](../CHANGELOG.md) — cada release, los 12 idiomas.
+
+## 📄 Licencia
 
 MIT — ver [LICENSE](../LICENSE).

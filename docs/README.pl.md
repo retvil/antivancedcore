@@ -14,7 +14,7 @@
 - 👁️ **Opcjonalny watchdog** — codzienne zaplanowane zadanie ponownie stosuje politykę; nocna aktualizacja dostawcy nie wygra wyścigu zbrojeń.
 - 📄 **Raporty i wykluczenia** — eksportujesz pełny raport audytowy; wszystko, czego nie zaznaczysz, staje się trwałym wykluczeniem i jest automatycznie odznaczane w przyszłych skanowaniach.
 
-## 📖 Jak korzystać
+## 🚀 Jak korzystać
 
 Polecane pliki binarne: [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -68,23 +68,62 @@ Każdy katalog marki zawiera silnik `<brand>_detect.py`, `BrandConfig` ze wszyst
 
 Pełna filozofia: [O projekcie](ABOUT.md) · Pomoc i zgłoszenia błędów: [Wsparcie](SUPPORT.md)
 
+## ❓ FAQ
+
+**Pytanie: Czy potrzebuję uprawnień administratora, aby to uruchomić?**
+Nie. Skanowanie i eksportowanie raportów działają jako zwykły użytkownik. Tylko zapis firmowej polityki i czyszczenie rejestru wymagają administratora. Uruchom EXE jako administrator dla pełnego zestawu funkcji.
+
+**Pytanie: Czy następna aktualizacja dostawcy przywróci przechwycenie?**
+Tak, bez watchdoga — aktualizacja dostawcy może ponownie zarejestrować swoje wektory. Włącz **Watchdog** (sekcja Konserwacja), aby codziennie ponownie stosować swoją politykę wyszukiwania; do tego służy.
+
+**Pytanie: Czy mój system jest chroniony, gdyby coś poszło nie tak?**
+Tak — każda sesja usuwania najpierw tworzy kopię zapasową. **Przywróć kopię zapasową** ponownie importuje klucze rejestru, zadania zaplanowane i pliki z ostatniej sesji. Patrz [Wsparcie](SUPPORT.md) dla ścieżki ręcznego przywracania.
+
+**Pytanie: Czy dzwoni do domu (phone-home)?**
+Nie. Nie ma telemetrii ani automatycznych aktualizacji. Jedynym żądaniem sieciowym jest opcjonalne sprawdzenie „dostępna nowa wersja", które możesz zignorować lub wyłączyć.
+
+**Pytanie: Czy mogę dodać 11. markę?**
+Tak. Dodaj `brands/<name>/` z `BrandConfig` i silnikiem `<name>_detect.py`, zarejestruj w `load_all_brands()`, `pyproject.toml` i skryptach build — rdzeń pozostaje nietknięty.
+
+## 📥 Instalacja
+
+**Gotowy EXE (zalecane):** pobierz z [releases](https://github.com/retvil/antivancedcore/releases) — `antivancedcore.exe` (wszystkie 10 marek) lub per-markowy `baidu-vanced.exe`, …
+
+**Ze źródła (deweloperzy / Intune):**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 Budowanie ze źródła
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # wszystkie 10 marek -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # tylko wybrane marki
-python build_all.py --extended       # punkty wejścia edycji EXTENDED
+python build_all.py --extended      # punkty wejścia edycji EXTENDED
 python build_all.py --multi         # zjednoczony EXE wielomarkowy
 python verify_build.py --skip-gui   # test dymny każdego EXE w dist/
-python -m pytest tests/ -q          # 20 testów: spójność i18n + podpięcie marek
+python -m pytest tests/ -q          # 22 testy: spójność i18n + podpięcie marek
 ```
 
-## 📊 Historia zmian · 🤝 Wsparcie
+## 🤝 Wkład
 
-- [Historia zmian](../CHANGELOG.md) — każda wersja, wszystkie 12 języków.
-- [Wsparcie](SUPPORT.md) — szablon zgłoszenia błędu, przewodnik „czy zepsułem swój system?".
-- [O projekcie](ABOUT.md) — czym to jest, dlaczego 10 forków stało się jednym repozytorium.
+- Zgłaszaj błędy / prośby o funkcje przez [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+- Wnosz tłumaczenia do `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` oraz `antivancedcore/translations.py`
+- Proponuj nowe marki (`BrandConfig` + silnik detekcji) lub nowe wektory skanowania
+
+## 👤 Autor i wsparcie
+
+**Alex „Nod33Eset” Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Wsparcie i zgłoszenia błędów:** [Przewodnik wsparcia](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Historia zmian
+
+[Historia zmian](../CHANGELOG.md) — każda wersja, wszystkie 12 języków.
 
 ## 📝 Licencja
 

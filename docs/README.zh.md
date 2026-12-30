@@ -14,7 +14,7 @@
 - 👁️ **可选守卫** — 每日计划任务重新应用策略；供应商的夜间更新无法在军备竞赛中获胜
 - 📄 **报告与排除** — 导出完整审计报告；任何未勾选的内容将变成持久排除项，未来扫描时自动取消勾选
 
-## 📖 如何使用
+## 🚀 如何使用
 
 预编译二进制文件: [releases](https://github.com/retvil/antivancedcore/releases)。
 
@@ -68,22 +68,63 @@ python brands/baidu/main.py --help
 
 完整哲学：[关于](ABOUT.md) · 帮助 & 错误报告：[支持](SUPPORT.md)
 
+## ❓ 常见问题
+
+**问：运行它需要管理员权限吗？**
+答：不需要。扫描和导出报告以普通用户身份运行。只有企业策略写入和注册表清理需要管理员。以管理员身份运行 EXE 以获得完整功能集。
+
+**问：供应商的下一次更新会让劫持回来吗？**
+答：没有守卫的话，会 — 供应商更新可以重新注册其向量。启用**守卫**（维护部分）以每日重新应用搜索策略；这就是它的用途。
+
+**问：如果出错，我的系统受保护吗？**
+答：是的 — 每次移除会话都会先做备份。**恢复备份** 重新导入上一个会话的注册表键、计划任务和文件。手动恢复路径见[支持](SUPPORT.md)。
+
+**问：它会电话回家（phone home）吗？**
+答：不会。没有遥测，没有自动更新。唯一的网络请求是可选的“有新版本可用”检查，可以忽略或禁用。
+
+**问：我可以添加第 11 个品牌吗？**
+答：可以。添加一个带有 `BrandConfig` 和 `<name>_detect.py` 引擎的 `brands/<name>/`，在 `load_all_brands()`、`pyproject.toml` 和构建脚本中注册它 — 核心保持不变。
+
+## 📥 安装
+
+**预编译 EXE（推荐）：** 从 [releases](https://github.com/retvil/antivancedcore/releases) 下载 — `antivancedcore.exe`（所有 10 个品牌）或按品牌的 `baidu-vanced.exe` 等
+
+**从源码（开发者 / Intune）：**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 源码构建
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # 所有 10 个品牌 -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # 仅选定的品牌
 python build_all.py --extended      # EXTENDED 版本入口
 python build_all.py --multi         # 统一多品牌 EXE
 python verify_build.py --skip-gui   # 在 dist/ 中的每个 EXE 进行烟雾测试
-python -m pytest tests/ -q          # 20 个测试：i18n 一致性 + 品牌接线
+python -m pytest tests/ -q          # 22 个测试：i18n 文档一致性 + 品牌接线
 ```
 
-## 📊 更新日志 · 🤝 支持
+## 🤝 贡献
 
-- [更新日志](../CHANGELOG.md) — 每个版本，全部 12 种语言。
-- [支持](SUPPORT.md) — bug 报告模板，"我搞砸系统了吗？"指南。
-- [关于](ABOUT.md) — 这是什么，为什么 10 个分支变成了一个仓库。
+- 通过 [GitHub Issues](https://github.com/retvil/antivancedcore/issues) 报告 bug / 功能请求
+- 为 `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` 和 `antivancedcore/translations.py` 贡献翻译
+- 建议新品牌（一个 `BrandConfig` + 检测引擎）或新的扫描向量
+
+## 👤 作者与支持
+
+**Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**支持与 bug 报告：** [支持指南](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 更新日志
+
+[更新日志](../CHANGELOG.md) — 每个版本，全部 12 种语言。
+
+## 📄 许可
 
 MIT — 参见 [LICENSE](../LICENSE)。

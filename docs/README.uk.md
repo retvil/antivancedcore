@@ -14,7 +14,7 @@
 - 👁️ **Довільний watchdog** — щоденна планове завдання повторно застосовує політику; нічне оновлення постачальника не перемагає у перегоні озброєнь.
 - 📄 **Звіти та виключення** — експорт повного звіту аудиту; усе, що ви не позначили, стає постійним виключенням і автоматично знімається в майбутніх скануваннях.
 
-## 📖 Як користуватися
+## 🚀 Як користуватися
 
 Готові бінарники: [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -66,26 +66,65 @@ python brands/baidu/main.py --help
 - 🔐 **Права адміністратора лише для політик** — сканування працює без адміністратора; реєстрові/політичні дії потребують адміністратора.
 - 🏠 **Лише локально** — уесь стан зберігається у `%APPDATA%\AntiVancedCore\` (резервні копії, виключення, звіти).
 
-Повна філософія: [About](docs/ABOUT.md) · Довідка та баг-звіти: [Support](docs/SUPPORT.md)
+Повна філософія: [About](ABOUT.md) · Допомога та баг-звіти: [Support](SUPPORT.md)
+
+## ❓ FAQ
+
+**П: Чи потрібні права адміністратора для запуску?**
+В: Ні. Сканування та експорт звітів працюють звичайним користувачем. Лише запис корпоративної політики та очищення реєстру потребують адміністратора. Запускайте EXE від адміністратора для повного функціоналу.
+
+**П: Чи повернеться захоплення при наступному оновленні постачальника?**
+В: Без watchdog — так, оновлення постачальника може заново зареєструвати свої вектори. Увімкніть **Watchdog** (розділ Maintenance), щоб політика пошуку повторно застосовувалась щодня; для цього він і потрібен.
+
+**П: Чи захищена система, якщо щось піде не так?**
+В: Так — кожна сесія видалення спочатку робить резервне копіювання. **Restore backup** реімпортусе реєстрові ключі, планові завдання та файли останньої сесії. Див. [Support](SUPPORT.md) для ручного відновлення.
+
+**П: Застосунок дзвонить додому?**
+В: Ні. Телеметрії та автооновлень немає. Єдиний мережевий запит — необов'язкова перевірка «є нова версія», яку можна ігнорувати або вимкнути.
+
+**П: Чи можна додати 11-й бренд?**
+В: Так. Створіть `brands/<name>/` з `BrandConfig` та рушієм `<name>_detect.py`, зареєструйте його в `load_all_brands()`, `pyproject.toml` і сборочних скриптах — ядро не змінюється.
+
+## 📥 Встановлення
+
+**Готовий EXE (рекомендується):** завантажте з [releases](https://github.com/retvil/antivancedcore/releases) — `antivancedcore.exe` (усі 10 брендів) або `baidu-vanced.exe` для конкретного бренду тощо.
+
+**З початкового коду (розробники / Intune):**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
 
 ## 💻 Збірка з початкового коду
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # усі 10 брендів -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # лише вибрані бренди
-python build_all.py --extended       # точки входу видання EXTENDED
+python build_all.py --extended      # точки входу видання EXTENDED
 python build_all.py --multi         # єдиний EXE для кількох брендів
 python verify_build.py --skip-gui   # смоук-тест кожного EXE у dist/
-python -m pytest tests/ -q          # 16 тестів: паритет i18n + брендова об'єднання
+python -m pytest tests/ -q          # 22 тести: паритет i18n + брендова об'єднання
 ```
 
-## 📊 Changelog · 🤝 Support
+## 🤝 Внесок
 
-- [Changelog](CHANGELOG.md) — кожен реліз, усі 12 мов.
-- [Support](docs/SUPPORT.md) — шаблон баг-звіту, гайд «чи я не зламав систему?».
-- [About](docs/ABOUT.md) — що це, і чому 10 форків стали одним репозиторієм.
+- Баги та запити функцій — через [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+- Переклади — в `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` та `antivancedcore/translations.py`
+- Нові бренди (`BrandConfig` + рушій виявлення) або нові вектори сканування — теж вітаються
 
-## 📝 Ліцензія
+## 👤 Автор та підтримка
+
+**А��екс "Nod33Eset" Мясоедов** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Підтримка та баг-звіти:** [гайд з підтримки](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Changelog
+
+[Changelog](../CHANGELOG.md) — кожен реліз, усі 12 мов.
+
+## 📄 Ліцензія
 
 MIT — див. [LICENSE](LICENSE).

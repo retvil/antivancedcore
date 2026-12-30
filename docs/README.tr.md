@@ -14,7 +14,7 @@
 - 👁️ **Opsiyonel watchdog** — günlük planlanmış görev politikayı yeniden uygular; satıcının gece yarısı güncellemesi silahlanma yarışını kazanamaz.
 - 📄 **Raporlar ve hariç tutmalar** — tam denetim raporu dışa aktarın; işaretlemediğiniz her şey kalıcı bir hariç tutma olur ve gelecekteki taramalarda otomatik olarak işaretten çıkar.
 
-## 📖 Nasıl kullanılır
+## 🚀 Nasıl kullanılır
 
 Hazır derlenmiş dosyalar: [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -68,23 +68,62 @@ Her marka dizini, `<brand>_detect.py` motoru, tüm marka sabitlerini içeren bir
 
 Tam felsefe: [Hakkında](ABOUT.md) · Yardım ve hata raporları: [Destek](SUPPORT.md)
 
+## ❓ SSS
+
+**S: Yürütmek için yönetici yetkisine ihtiyacım var mı?**
+Y: Hayır. Tarama ve rapor dışa aktarma normal bir kullanıcı olarak çalışır. Yalnızca kurumsal politika yazma ve kayıt defteri temizleme yönetici gerektirir. Tam özellik seti için EXE'yi yönetici olarak çalıştırın.
+
+**S: Satıcının bir sonraki güncellemesi ele geçirmeyi geri getirecek mi?**
+Y: Watchdog olmadan, evet — satıcı güncellemesi vektörlerini yeniden kaydedebilir. Arama politikanızı günlük olarak yeniden uygulamak için **Watchdog**'u (Bakım bölümü) etkinleştirin; bunun için vardır.
+
+**S: Bir şey ters giderse sistemim korunuyor mu?**
+Y: Evet — her kaldırma oturumu önce bir yedek alır. **Yedeği geri yükle** son oturumdaki kayıt defteri anahtarlarını, planlanmış görevleri ve dosyaları yeniden içe aktarır. Manuel geri yükleme yolu için [Destek](SUPPORT.md) bakın.
+
+**S: Dışarı arama yapıyor mu (phone home)?**
+Y: Hayır. Telemetri yok ve otomatik güncelleme yok. Tek ağ isteği, görmezden gelebileceğiniz veya devre dışı bırakabileceğiniz opsiyonel "yeni sürüm mevcut" kontrolüdür.
+
+**S: 11. markayı ekleyebilir miyim?**
+Y: Evet. Bir `BrandConfig` ve `<name>_detect.py` motoru olan `brands/<name>/` ekleyin, onu `load_all_brands()`, `pyproject.toml` ve derleme betiklerinde kaydedin — çekirdek değişmez.
+
+## 📥 Kurulum
+
+**Hazır EXE (önerilen):** [releases](https://github.com/retvil/antivancedcore/releases) adresinden indirin — `antivancedcore.exe` (tüm 10 marka) veya marka bazlı `baidu-vanced.exe`, …
+
+**Kaynaktan (geliştiriciler / Intune):**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 Kaynaktan derle
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # tüm 10 marka -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # yalnızca seçili markalar
-python build_all.py --extended       # EXTENDED edisyon giriş noktaları
+python build_all.py --extended      # EXTENDED edisyon giriş noktaları
 python build_all.py --multi         # birleşik çoklu-marka EXE
 python verify_build.py --skip-gui   # dist/ içindeki her EXE için duman testi
-python -m pytest tests/ -q          # 20 test: i18n eşitliği + marka bağlantıları
+python -m pytest tests/ -q          # 22 test: i18n döküman eşitliği + marka bağlantıları
 ```
 
-## 📡 Sürüm geçmişi · 🤝 Destek
+## 🤝 Katkıda bulunma
 
-- [Sürüm geçmişi](../CHANGELOG.md) — her sürüm, 12 dilin tamamı.
-- [Destek](SUPPORT.md) — hata raporu şablonu, "sistemimi bozdum mu?" kılavuzu.
-- [Hakkında](ABOUT.md) — bu ne, neden 10 fork tek depo oldu.
+- Hataları / özellik isteklerini [GitHub Issues](https://github.com/retvil/antivancedcore/issues) üzerinden bildirin
+- `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` ve `antivancedcore/translations.py` dosyalarına çeviri katkıda bulunun
+- Yeni markalar (bir `BrandConfig` + algılama motoru) veya yeni tarama vektörleri önerin
+
+## 👤 Yazar ve destek
+
+**Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Destek ve hata raporları:** [Destek kılavuzu](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Sürüm geçmişi
+
+[Sürüm geçmişi](../CHANGELOG.md) — her sürüm, 12 dilin tamamı.
 
 ## 📝 Lisans
 

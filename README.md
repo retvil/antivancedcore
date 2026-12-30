@@ -14,7 +14,7 @@
 - 👁️ **Optional watchdog** — a daily scheduled task re-applies the policy; a vendor's nightly update can't win the arms race.
 - 📄 **Reports & exclusions** — export a full audit report; anything you leave unchecked becomes a persistent exclusion, auto-deselected on future scans.
 
-## 📖 How to use
+## 🚀 How to Use
 
 Prebuilt binaries: [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -68,24 +68,63 @@ Each brand directory holds its `<brand>_detect.py` engine, a `BrandConfig` with 
 
 Full philosophy: [About](docs/ABOUT.md) · Help & bug reports: [Support](docs/SUPPORT.md)
 
+## ❓ FAQ
+
+**Q: Do I need administrator rights to run it?**
+A: No. Scanning and exporting reports work as a normal user. Only the enterprise-policy write and the registry clean-up need administrator. Run the EXE as admin for the full feature set.
+
+**Q: Will the vendor's next update bring the hijack back?**
+A: Without the watchdog, yes — a vendor update can re-register its vectors. Enable **Watchdog** (Maintenance section) to re-apply your search policy daily; that's what it's for.
+
+**Q: Is my system protected if something goes wrong?**
+A: Yes — every removal session takes a backup first. **Restore backup** re-imports the last session's registry keys, scheduled tasks and files. See [Support](docs/SUPPORT.md) for the manual-restore path.
+
+**Q: Does it phone home?**
+A: No. There is no telemetry and no auto-update. The only network request is the optional "new version available" check, which you can ignore or disable.
+
+**Q: Can I add an 11th brand?**
+A: Yes. Add a `brands/<name>/` with a `BrandConfig` and a `<name>_detect.py` engine, register it in `load_all_brands()`, `pyproject.toml` and the build scripts — the core is unchanged.
+
+## 📥 Install
+
+**Prebuilt EXE (recommended):** download from [releases](https://github.com/retvil/antivancedcore/releases) — `antivancedcore.exe` (all 10 brands) or a per-brand `baidu-vanced.exe`, …
+
+**From source (developers / Intune):**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 Build from source
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # all 10 brands -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # selected brands only
-python build_all.py --extended       # EXTENDED edition entry points
+python build_all.py --extended      # EXTENDED edition entry points
 python build_all.py --multi         # unified multi-brand EXE
 python verify_build.py --skip-gui   # smoke-test every EXE in dist/
-python -m pytest tests/ -q          # 20 tests: i18n docs parity + brand wiring
+python -m pytest tests/ -q          # 22 tests: i18n docs parity + brand wiring
 ```
 
-## 📊 Changelog · 🤝 Support
+## 🤝 Contributing
 
-- [Changelog](CHANGELOG.md) — every release, all 12 languages.
-- [Support](docs/SUPPORT.md) — bug-report template, "did I break my system?" guide.
-- [About](docs/ABOUT.md) — what this is, why 10 forks became one repo.
+- Report bugs / feature requests via [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+- Contribute translations to `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` and `antivancedcore/translations.py`
+- Suggest new brands (a `BrandConfig` + detect engine) or new scan vectors
 
-## 📝 License
+## 👤 Author & support
+
+**Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Support & bug reports:** [Support guide](docs/SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Changelog
+
+[Changelog](CHANGELOG.md) — every release, all 12 languages.
+
+## 📄 License
 
 MIT — see [LICENSE](LICENSE).

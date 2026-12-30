@@ -14,7 +14,7 @@
 - 👁️ **Watchdog optionnel** — une tâche planifiée quotidienne réapplique la stratégie ; une mise à jour nocturne du fournisseur ne gagnera pas la course aux armements.
 - 📄 **Rapports & exclusions** — exportez un rapport d'audit complet ; tout ce qui reste décoché devient une exclusion permanente, automatiquement décochée aux scans suivants.
 
-## 📖 Utilisation
+## 🚀 Utilisation
 
 Binaires précompilés : [releases](https://github.com/retvil/antivancedcore/releases).
 
@@ -68,24 +68,63 @@ Chaque dossier de marque contient son moteur `<brand>_detect.py`, une `BrandConf
 
 Philosophie complète : [About](ABOUT.md) · Aide et signalements de bugs : [Support](SUPPORT.md)
 
+## ❓ FAQ
+
+**Q : Faut-il des droits administrateur pour l'exécuter ?**
+R : Non. Le scan et l'export des rapports fonctionnent avec un utilisateur normal. Seuls l'écriture de la stratégie d'entreprise et le nettoyage du registre nécessitent un administrateur. Lancez l'EXE en admin pour l'ensemble des fonctionnalités.
+
+**Q : La prochaine mise à jour du fournisseur va-t-elle ramener le détournement ?**
+R : Sans le watchdog, oui — une mise à jour du fournisseur peut ré-enregistrer ses vecteurs. Activez le **Watchdog** (section Maintenance) pour réappliquer votre stratégie de recherche chaque jour ; c'est exactement son rôle.
+
+**Q : Mon système est-il protégé si quelque chose se passe mal ?**
+R : Oui — chaque session de suppression prend d'abord une sauvegarde. **Restaurer la sauvegarde** réimporte les clés du registre, les tâches planifiées et les fichiers de la dernière session. Voir [Support](SUPPORT.md) pour la restauration manuelle.
+
+**Q : L'application contacte-t-elle l'extérieur (phone home) ?**
+R : Non. Pas de télémétrie et pas de mise à jour automatique. La seule requête réseau est la vérification optionnelle « nouvelle version disponible », que vous pouvez ignorer ou désactiver.
+
+**Q : Puis-je ajouter une 11ᵉ marque ?**
+R : Oui. Ajoutez un `brands/<name>/` avec une `BrandConfig` et un moteur `<name>_detect.py`, enregistrez-le dans `load_all_brands()`, `pyproject.toml` et les scripts de build — le cœur reste inchangé.
+
+## 📥 Installation
+
+**EXE précompilé (recommandé) :** à télécharger depuis les [releases](https://github.com/retvil/antivancedcore/releases) — `antivancedcore.exe` (les 10 marques) ou un `baidu-vanced.exe` par marque, …
+
+**Depuis le code source (développeurs / Intune) :**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
+
 ## 💻 Compilation depuis le code source
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # toutes les 10 marques -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # marques sélectionnées uniquement
-python build_all.py --extended       # points d'entrée de l'édition EXTENDED
+python build_all.py --extended      # points d'entrée de l'édition EXTENDED
 python build_all.py --multi         # EXE multi-marques unifié
 python verify_build.py --skip-gui   # smoke-test de chaque EXE de dist/
-python -m pytest tests/ -q          # 20 tests : parité i18n + câblage des marques
+python -m pytest tests/ -q          # 22 tests : parité i18n docs + câblage des marques
 ```
 
-## 📊 Changelog · 🤝 Support
+## 🤝 Contribution
 
-- [Changelog](../CHANGELOG.md) — chaque version, les 12 langues.
-- [Support](SUPPORT.md) — modèle de signalement de bug, guide « ai-je cassé mon système ? ».
-- [About](ABOUT.md) — ce que c'est et pourquoi 10 forks sont devenus un seul dépôt.
+- Signalez bugs / demandes de fonctionnalités via [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+- Contribuez aux traductions de `docs/README.<lang>.md`, `docs/CHANGELOG.<lang>.md`, `docs/ABOUT.<lang>.md`, `docs/SUPPORT.<lang>.md` et `antivancedcore/translations.py`
+- Proposez de nouvelles marques (une `BrandConfig` + moteur detect) ou de nouveaux vecteurs de scan
 
-## 📝 Licence
+## 👤 Auteur & support
+
+**Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**Support et signalements de bugs :** [guide de support](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 Changelog
+
+[Changelog](../CHANGELOG.md) — chaque version, les 12 langues.
+
+## 📄 Licence
 
 MIT — voir [LICENSE](../LICENSE).

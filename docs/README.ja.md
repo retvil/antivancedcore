@@ -66,25 +66,64 @@ python brands/baidu/main.py --help
 - 🔐 **ポリシーのみ管理者権限** — スキャンは管理者なしで実行できます; レジストリ/ポリシー操作は管理者権限が必要です
 - 🏠 **完全ローカル** — すべてのステートは `%APPDATA%\AntiVancedCore\` に保持されます（バックアップ、除外、レポート）
 
-完全なフィロソフィー: [概要](docs/ABOUT.md) · ヘルプ & バグ報告: [サポート](docs/SUPPORT.md)
+完全なフィロソフィー: [概要](ABOUT.md) · ヘルプ & バグ報告: [サポート](SUPPORT.md)
+
+## ❓ よくある質問
+
+**Q: 起動するには管理者権限が必要ですか？**
+A: いいえ。スキャンとレポートのエクスポートは通常のユーザーとして動作します。エンタープライズポリシーの書き込みとレジストリのクリーンアップのみ管理者が必要です。完全な機能セットには EXE を管理者として実行してください。
+
+**Q: ベンダーの次の更新でハイジャックが戻ってきますか？**
+A: Watchdog がない場合はいえ — ベンダーの更新がベクターを再登録することがあります。**Watchdog**（Maintenance セクション）を有効にすると、検索ポリシーを毎日再適用します。それが本来の目的です。
+
+**Q: 何かトラブルが起きたらシステムは守られますか？**
+A: はい — 各削除セッションはまずバックアップを取ります。**バックアップを復元**すると、最後のセッションのレジストリキー、スケジュールタスク、ファイルが再インポートされます。手動復元の手順は [サポート](SUPPORT.md) を参照してください。
+
+**Q: アプリは外部に通信しますか？**
+A: しません。テレメトリも自動更新もありません。唯一のネットワーク要求は、「新しいバージョンがあります」の任意チェックで、無視しても無効にしても構いません。
+
+**Q: 11 番目のブランドを追加できますか？**
+A: できます。`brands/<name>/` に `BrandConfig` と `<name>_detect.py` エンジンを追加し、`load_all_brands()`、`pyproject.toml`、ビルドスクリプトに登録します — コアは変更されません。
+
+## 📥 インストール
+
+**プレビルド EXE（推奨）:** [releases](https://github.com/retvil/antivancedcore/releases) からダウンロード — `antivancedcore.exe`（全 10 ブランド）またはブランド別の `baidu-vanced.exe` など。
+
+**ソースから（開発者 / Intune）:**
+
+```bash
+git clone https://github.com/retvil/antivancedcore
+cd antivancedcore
+pip install -e ".[dev]"
+python build_all.py --multi      # -> dist/antivancedcore.exe
+```
 
 ## 💻 ソースからビルド
 
 ```bash
-pip install -e ".[dev]"
 python build_all.py --clean         # すべて 10 のブランド -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # 選択されたブランドのみ
 python build_all.py --extended      # EXTENDED 版エントリポイント
 python build_all.py --multi         # ユニファイドマルチブランド EXE
 python verify_build.py --skip-gui   # dist/ の各 EXE でスモークテスト
-python -m pytest tests/ -q          # 16 件のテスト: i18n 対応 + ブランド接続
+python -m pytest tests/ -q          # 22 件のテスト: i18n 対応 + ブランド接続
 ```
 
-## 📊 チェンジログ · 🤝 サポート
+## 🤝 貢献
 
-- [Changelog](CHANGELOG.md) — すべてのリリース、全 12 言語。
-- [Support](docs/SUPPORT.md) — バグレポートテンプレート、「システムを壊していないか？」ガイド。
-- [About](docs/ABOUT.md) — これが何か、なぜ 10 のフォークが 1 つのリポジトリになったか。
+- バグ / 機能リクエストは [GitHub Issues](https://github.com/retvil/antivancedcore/issues) で報告
+- 翻訳は `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` および `antivancedcore/translations.py` に貢献
+- 新しいブランド（`BrandConfig` + 検出エンジン）や新しいスキャンベクターの提案も歓迎
+
+## 👤 著者 & サポート
+
+**Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
+
+**サポート & バグ報告:** [サポートガイド](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+
+## 📊 チェンジログ
+
+[Changelog](../CHANGELOG.md) — すべてのリリース、全 12 言語。
 
 ## 📝 ライセンス
 
