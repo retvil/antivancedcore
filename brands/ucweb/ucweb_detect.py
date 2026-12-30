@@ -1382,6 +1382,7 @@ def _remove_one(finding: str, removed: list[str], failed: list[str]) -> None:
     """Remove a single finding; append a description to removed or failed."""
     if finding.startswith("Install path: "):
         target = finding[len("Install path: "):]
+        backup.export_dir(target)
         try:
             shutil.rmtree(target, ignore_errors=False)
             removed.append(target)
