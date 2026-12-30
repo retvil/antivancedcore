@@ -31,3 +31,10 @@
 - release.yml was out of sync with build_all.py (EXE names + missing multi/extended editions); fixed -> commit 8aa8f8d.
 - Local tag v1.4.0 created at 8aa8f8d (NOT pushed - awaiting explicit instruction).
 - Full suite: 20 passed.
+
+## 2026-12-30: proofread cycle complete (items 4-5 of the proofread TODO)
+- Batch 1 (6 high-visibility files) -> 6e020b8. Reference-order switchers + i18n changelog bullets -> 960b7d3. GUI dropdown order aligned -> 938b65a.
+- Batch 2: all 38 remaining localized docs proofread by 4 parallel subagents; SUPPORT.zh.md and ABOUT.ja.md were unrevised placeholders, fully rewritten; CHANGELOG.ja/zh/zh-TW kanji/Simplified-Chinese garbage cleared; table headers, link prefixes, and "16 tests" -> "20 tests" counts fixed across README/SUPPORT copies.
+- tools/fix_docs_switchers.py re-run (ORDER now matches the reference, ja before pl) -> switcher rows canonical in all 44 docs.
+- Full suite: 20 passed (no regressions). Committed 743fcba.
+- Local tag v1.4.0 still at 8aa8f8d, NOT pushed - awaiting explicit push instruction.
