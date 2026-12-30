@@ -8,10 +8,13 @@ so this module is shared verbatim by every Anti<Brand>Vanced product.
 
 Brand-specific values are read from ``cfg``:
 - ``cfg.product_markers``      — process-name markers (incl. browser EXEs)
-- ``cfg.product_dirs_roots``  — (program_files_root, local_dir_marker, local_programs_prefix)
-- ``cfg.appx_match_pattern``  — regex for Get-AppxPackage -match
+- ``cfg.appx_match_pattern``   — regex for Get-AppxPackage -match
 - ``cfg.dns_ips``             — brand's own DNS server set (frozenset)
 - ``cfg.browser_dir_name``    — excluded browser sub-dir name (lowercase)
+
+Program-Files roots are derived from ``cfg.name`` inside ``_product_roots``
+(never from a config field), so there is no separate "product dirs roots"
+attribute to keep in sync.
 """
 
 import os
