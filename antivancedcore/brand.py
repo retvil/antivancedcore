@@ -57,7 +57,7 @@ class BrandConfig:
     # --- paths -------------------------------------------------------------
     @property
     def base_dir(self) -> Path:
-        """%APPDATA%\<appdata_dir> — shared by backup/exclusions/restore/watchdog."""
+        r"""%APPDATA%\<appdata_dir> - shared by backup/exclusions/restore/watchdog."""
         return Path(os.environ.get("APPDATA", "")) / self.appdata_dir
 
     def __post_init__(self) -> None:

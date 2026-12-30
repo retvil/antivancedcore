@@ -10,4 +10,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
+      # Fail if any per-brand entry point drifted from the generator template.
+      - run: python tools/gen_brand_entries.py --check
       - run: pytest tests/ -q

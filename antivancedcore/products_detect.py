@@ -94,7 +94,7 @@ def remove_store_app(finding: str) -> bool:
 
 
 def _product_roots(cfg: BrandConfig) -> list[str]:
-    """Program-Files roots for the brand: <PF>\<name> and <PF(x86)>\<name>."""
+    r"""Program-Files roots for the brand: <PF>\<name> and <PF(x86)>\<name>."""
     name = cfg.name
     roots = [
         rf"C:\Program Files\{name}",
