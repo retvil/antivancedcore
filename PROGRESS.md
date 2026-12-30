@@ -165,3 +165,16 @@
   same-brand idempotency, force_new fresh folder, session stays under its own
   brand's base_dir.
 - Full suite: 44 -> 48 green.
+
+## 2026-12-30: REV-105 — products_detect docstring stale field (docs)
+- Deep review of antivancedcore/products_detect.py: the module docstring listed
+  'cfg.product_dirs_roots' as a BrandConfig field, but no such field exists.
+  Program-Files roots are derived from cfg.name inside _product_roots() - the
+  doc was a leftover from an earlier design where the roots were a config
+  attribute. Removed the phantom entry and noted that the roots are derived.
+- Verified: py_compile clean; an assertion confirms every cfg field named in
+  the corrected docstring (product_markers, appx_match_pattern, dns_ips,
+  browser_dir_name) is a real BrandConfig field. No behavior change.
+- Also confirmed during the review: the PowerShell pattern interpolated into
+  Get-AppxPackage is cfg.appx_match_pattern, which BrandConfig.__post_init__
+  pre-validates by compiling it (REV-011, P2) - so no injection gap.
