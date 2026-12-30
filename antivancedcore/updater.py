@@ -3,6 +3,9 @@
 No third-party deps: uses urllib. Best-effort — any failure (offline,
 non-standard hosts, timeouts) returns None so the GUI can silently skip.
 The target release URL is built from ``BrandConfig.repo``.
+
+Pre-release and draft releases are ignored: a user is never nudged toward a
+tag the maintainer has not marked final.
 """
 
 import json
@@ -12,26 +15,38 @@ import urllib.request
 from antivancedcore.brand import BrandConfig
 
 
-def _latest_release_url(cfg: BrandConfig) -> str:
-    return f"https://api.github.com/repos/{cfg.repo}/releases/latest"
+def _iter_releases(cfg: BrandConfig):
+    """Yield release payloads newest-first; tolerate offline / bad responses."""
+    base = f"https://api.github.com/repos/{cfg.repo}"
+    for url in (f"{base}/releases", f"{base}/releases/latest"):
+        try:
+            req = urllib.request.Request(
+                url,
+                headers={
+                    "User-Agent": f"{cfg.name}Vanced/{cfg.app_version}",
+                    "Accept": "application/vnd.github+json",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=6) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            if isinstance(data, dict):
+                yield data
+            elif isinstance(data, list):
+                yield from data
+            return
+        except (OSError, ValueError, TimeoutError):
+            continue
 
 
 def fetch_latest_version(cfg: BrandConfig) -> str | None:
-    """Return the latest release tag (e.g. 'v1.3.0') or None when offline."""
-    try:
-        req = urllib.request.Request(
-            _latest_release_url(cfg),
-            headers={
-                "User-Agent": f"{cfg.name}Vanced/{cfg.app_version}",
-                "Accept": "application/vnd.github+json",
-            },
-        )
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        tag = (data.get("tag_name") or "").strip()
-        return tag or None
-    except (OSError, ValueError, TimeoutError):
-        return None
+    """Return the newest *stable* release tag (e.g. 'v1.3.0') or None."""
+    for release in _iter_releases(cfg):
+        if release.get("draft") or release.get("prerelease"):
+            continue
+        tag = (release.get("tag_name") or "").strip()
+        if tag:
+            return tag
+    return None
 
 
 def _parse(tag_or_version: str) -> tuple[int, int, int]:

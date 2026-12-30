@@ -55,6 +55,7 @@ root: ttk.Window
 status_label: ttk.Label
 findings_box: tk.Text
 engine_menu: ttk.Combobox
+BRANDS: dict | None = None       # multi-brand registry, None in single-brand
 
 last_findings: list[str] = []
 
@@ -277,8 +278,24 @@ def remove_hijacks():
 
 
 def _remove_selected_task(selected: list[str]) -> None:
-    """Background removal of the user-selected findings + result reporting."""
-    removed, failed = _detect().remove_selected(selected, CFG)
+    """Background removal of the user-selected findings + result reporting.
+
+    Multi-mode: findings are tagged "[Brand] ..." and routed per-brand via
+    remove_plan so each is handled by its own brand engine (P1-2).
+    Single-mode: untagged findings go to the current CFG engine.
+    """
+    import antivancedcore.remove_plan as remove_plan
+
+    registry = BRANDS or None
+    if registry:
+        plan = remove_plan.plan_removal(selected, registry, default_cfg=CFG)
+        removed, failed = [], []
+        for cfg, items in plan:
+            r, f = cfg.load_detect_module().remove_selected(items, cfg)
+            removed.extend(r)
+            failed.extend(f)
+    else:
+        removed, failed = _detect().remove_selected(selected, CFG)
 
     def done():
         if removed:
@@ -561,7 +578,7 @@ def run(cfg: BrandConfig, profile_name: str, brands: dict | None = None) -> None
             re-binds ``CFG`` and refreshes the whole interface. This is what
             makes the single multi-brand EXE possible.
     """
-    global CFG, PROFILE, language
+    global CFG, PROFILE, language, BRANDS
     global root, status_label, findings_box, engine_menu, main_label, footer_label
     global status_dot, findings_label, findings_scroll, actions_card
     global btn_check, btn_registry, btn_kill, btn_delete, btn_scan_all
@@ -572,6 +589,7 @@ def run(cfg: BrandConfig, profile_name: str, brands: dict | None = None) -> None
     CFG = cfg
     PROFILE = profiles.validate(profile_name)
     language = translations.detect_system_language()
+    BRANDS = brands
 
     # --- GUI ---
     # Wider window with breathing room; minsize keeps every card usable.
