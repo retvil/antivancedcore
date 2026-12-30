@@ -96,3 +96,22 @@
   the [dev] extra).
 - Full suite: 37 -> 38 green (38 passed on the Windows dev box; on a headless
   Linux CI runner the GUI smoke test skips, leaving 37).
+
+## 2026-12-30: P2-2b — mailru outlier pinned (REV-101 remainder)
+- mailru (1756 lines vs 1767) is a *structural* outlier, not a
+  constant-substitutable one: 17-marker multi-line tuple + _MAILRU_EXACT_NAMES
+  exact-name short-circuit, refactored software-keys via a _SOFTWARE_KEY_PATHS
+  tuple, a brand-only scan_mailto_hijack / remove_mailto_hijack vector, and an
+  intentional absence of scan_keyboard_layouts (Mail.ru/VK products ship no
+  custom layout). Forcing it into the P2-2 baidu line grid would require a
+  behavior change + multi-line structural blocks in the substitution table —
+  the "edit once" value evaporates.
+- Decision: keep mailru hand-maintained; pin its intended surface in CI via
+  tests/test_engine_shape.py (3 tests): the 9 uniform brands keep
+  scan_keyboard_layouts; mailru keeps its 4 brand-specific vectors and its two
+  documented omissions; check_finding_coverage's audit (every emitted finding
+  prefix has a removal handler) runs for all 10 brands.
+- Optional follow-up (needs evidence + sign-off, NOT done): add
+  scan_keyboard_layouts to mailru if Mail.ru/VK are ever found to register
+  keyboard layouts. Tracked, not changed.
+- Full suite: 38 -> 41 green (+3 engine-shape tests).
