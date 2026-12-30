@@ -147,3 +147,21 @@
   drop, and the consent regression assertion (a tagged user-data finding must
   gate on its untagged form).
 - Full suite: 41 -> 44 green.
+
+## 2026-12-30: REV-104 — backup sessions are per-brand, not one global folder
+- Deep review of antivancedcore/backup.py found: start_session() kept a single
+  module-global _session_dir that was idempotent process-wide. In multi-brand
+  removal each brand's remove_selected() -> backup.start_session(cfg) meant the
+  FIRST brand created the session under its own base_dir and every later brand
+  silently reused that same folder - so a QQ removal's backups were written
+  into Baidu's backup tree. That broke the "every destructive op is reversible
+  per brand" guarantee.
+- Fix: start_session is now keyed on the opening cfg. Same cfg -> idempotent
+  reuse (the documented CLI-vs-engine case, unchanged); a different cfg -> a
+  fresh timestamped folder under that cfg's base_dir. Collision-safe: two
+  opens in the same second get a -N suffix (folder is created at start_session
+  so the next call's exists() check detects it).
+- 4 new tests (tests/test_backup_sessions.py): two-brand distinct folders,
+  same-brand idempotency, force_new fresh folder, session stays under its own
+  brand's base_dir.
+- Full suite: 44 -> 48 green.

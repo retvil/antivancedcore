@@ -24,21 +24,43 @@ _HIVE_NAMES = {
 }
 
 _session_dir: Path | None = None
+_session_cfg: BrandConfig | None = None
 
 
 def start_session(cfg: BrandConfig, force_new: bool = False) -> Path:
     """Open a backup session folder (one per removal run).
 
-    Idempotent by default: a second call within the same run reuses the active
-    session so the CLI and the detect engine don't each allocate a fresh
-    timestamped dir. Pass ``force_new=True`` to start a brand-new session.
+    Idempotent per *brand*: a second call with the same ``cfg`` within one
+    run reuses the active session so the CLI and the detect engine don't each
+    allocate a fresh timestamped dir. A call with a *different* brand's
+    ``cfg`` (multi-brand removal) opens its own session under that brand's
+    ``base_dir`` instead of silently reusing the first brand's folder.
+    Pass ``force_new=True`` to start a brand-new session regardless.
     """
-    global _session_dir
-    if _session_dir is not None and not force_new:
+    global _session_dir, _session_cfg
+    if _session_dir is not None and not force_new and _session_cfg is cfg:
         return _session_dir
-    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    _session_dir = cfg.base_dir / "backup" / stamp
+    _session_dir = _new_session_path(cfg)
+    _session_dir.mkdir(parents=True, exist_ok=True)
+    _session_cfg = cfg
     return _session_dir
+
+
+def _new_session_path(cfg: BrandConfig) -> Path:
+    """Pick a free <base_dir>/backup/<stamp> folder.
+
+    Two opens within the same second (force_new, or two different brands)
+    would otherwise collide on the timestamp; a -N suffix keeps them distinct.
+    """
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    base = cfg.base_dir / "backup"
+    path = base / stamp
+    n = 1
+    while path.exists():
+        path = base / f"{stamp}-{n}"
+        n += 1
+    path.mkdir(parents=True, exist_ok=True)
+    return path
 
 
 def _ensure_session() -> Path:
