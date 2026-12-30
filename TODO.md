@@ -1,14 +1,9 @@
-# AntiVancedCore — docs i18n (model: retvil/find-github-oss)
+# AntiVancedCore — релиз 1.4.0 + качество переводов
 
-Architecture: canonical English README.md + CHANGELOG.md at root; 11 local copies under docs/ (ru, uk, kk, de, fr, es, pl, tr, zh, ja, zh-TW). Parity enforced by tests.
+Предыдущий цикл (docs i18n) завершён: 44 локализованных доков, test_docs_i18n (20 тестов всего), паритет 12 языков.
 
-- [x] 1. CHANGELOG.md (EN): Keep a Changelog format, emoji headers, 1.4.0 (current) down to 0.1.0 (initial, 2025) reconstructed from git log + pyproject version
-- [x] 2. README.md rewrite: badges (release/license/CI/python/windows), language switcher (12 langs), What it does / How to use / Brands / Safety model / Support / Changelog sections
-- [x] 3. docs/ABOUT.md (EN): what AntiVancedCore is, why 10 brands in one repo, 10-forks->monorepo history, safety philosophy (local-only, no telemetry, admin rights only for policies, backup before delete)
-- [x] 4. docs/SUPPORT.md (EN): support channels, bug-report template (GUI report + log), "did I break my system?" (restore backup), FAQ
-- [x] 5. Localized README copies: docs/README.ru|uk|kk|de|fr|es|pl|tr|zh|ja|zh-TW.md (11 files)
-- [x] 6. Localized CHANGELOG copies: docs/CHANGELOG.ru|uk|kk|de|fr|es|pl|tr|zh|ja|zh-TW.md (11 files)
-- [x] 7. Localized ABOUT + SUPPORT copies: docs/ABOUT.<lang>.md, docs/SUPPORT.<lang>.md (22 files)
-- [x] 8. Test docs_i18n parity: every doc file has matching language set + section anchors; add to tests/ (extend test_i18n.py or new test_docs_i18n.py)
-- [x] 9. CI step: doc link-check + parity test on push/PR (.github/workflows/ci.yml)
-- [x] 10. Update .gitignore if needed; commit docs work
+- [x] 1. Proofread-pass качества переводов: spot-check 6 высоких-видимости файлов (README.ru, README.ja, README.zh-TW, CHANGELOG.ru, SUPPORT.ru, ABOUT.de) — выловить машинный мусор/пропущенные термины; поправленные файлы — закоммитить
+- [x] 2. Поднять версию pyproject.toml 1.4.0 -> 1.4.0: уже 1.4.0; proofread не менял версию — бамп не нужен
+- [x] 3. release.yml check: таймстемп/тег/asset-имена соответствуют CHANGELOG 1.4.0 — найден рассинхрон (имена EXE `*vanced` vs `*-vanced`, отсутствовали multi/extended); исправлено через build_all.py, коммит 8aa8f8d
+- [ ] 4. git tag v1.4.0 (лёгкий) на HEAD — только локально, push НЕ выполнять (нужна явная инструкция)
+- [ ] 5. PROGRESS.md: итоговая запись; git commit пометок

@@ -24,3 +24,10 @@
 - CI already runs pytest tests/ on push/PR, so the parity test is wired in (item 9 needs no change).
 - .gitignore unchanged (pycache/build/dist already covered); transient docs/_keys.json + .scratch/ removed.
 - Full suite: 20 passed (was 16, +4 new docs tests). Committed 181d080.
+
+## 2026-12-30: docs i18n cycle complete (items 1-5 of the release TODO)
+- Proofread-fix 6 high-visibility translations (README.ru/ja/zh-TW, CHANGELOG.ru, SUPPORT.ru, ABOUT.de) -> commit 6e020b8.
+- pyproject version already 1.4.0 = CHANGELOG heading; no bump.
+- release.yml was out of sync with build_all.py (EXE names + missing multi/extended editions); fixed -> commit 8aa8f8d.
+- Local tag v1.4.0 created at 8aa8f8d (NOT pushed - awaiting explicit instruction).
+- Full suite: 20 passed.
