@@ -115,13 +115,13 @@ python -m pytest tests/ -q          # 22 tests: i18n docs parity + brand wiring
 - `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` および `antivancedcore/translations.py` への翻訳に貢献してください
 - 新しいブランド（`BrandConfig` + 検出エンジン）または新しいスキャンベクターを提案してください
 
-## 👤 Author & support
+## 👤 著者 & サポート
 
 **Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
 
 **サポート & バグ報告:** [SUPPORT.md](docs/SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
 
-## 📊 チェンジログ
+## 📊 変更履歴
 
 [Changelog](../CHANGELOG.md) — すべてのリリース、全 12 言語。
 

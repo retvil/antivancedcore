@@ -121,7 +121,7 @@ python -m pytest tests/ -q          # 22 тести: паритет i18n + бр�
 
 **Підтримка та баг-звіти:** [гайд з підтримки](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
 
-## 📊 Changelog
+## 📊 Журнал змін
 
 [Changelog](../CHANGELOG.md) — кожен реліз, усі 12 мов.
 

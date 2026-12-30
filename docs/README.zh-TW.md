@@ -85,7 +85,7 @@ Aいいえ。テレメトリと自動更新はありません。唯一のネッ�
 **Q: 11番目のブランドを追加できますか？**
 Aはい。`brands/<name>/` ディレクトリに BrandConfig と `<name>_detect.py` エンジンを追加し、`load_all_brands()`、`pyproject.toml` およびビルドスクリプトで登録します — コアは変更されていません。
 
-## 📥 インストール
+## 📥 安裝
 
 **預先ビルドされた EXE (推奨):** [releases](https://github.com/retvil/antivancedcore/releases) からダウンロード — `antivancedcore.exe` (すべての 10 ブランド) または 1 つのブランド用の `baidu-vanced.exe`, 等。
 
@@ -115,13 +115,13 @@ python -m pytest tests/ -q          # 22 tests: i18n docs parity + brand wiring
 - `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` および `antivancedcore/translations.py` への翻訳に貢献してください
 - 新しいブランド（`BrandConfig` + 検出エンジン）または新しいスキャンベクターを提案してください
 
-## 👤 Author & support
+## 👤 作者 & 支援
 
 **Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
 
 **サポート & バグ報告:** [SUPPORT.md](docs/SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
 
-## 📊 チェンジログ
+## 📊 更新日誌
 
 [Changelog](../CHANGELOG.md) — すべてのリリース、全 12 言語。
 

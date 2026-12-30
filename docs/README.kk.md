@@ -121,7 +121,7 @@ python -m pytest tests/ -q          # 22 тест: i18n теңдігі + бре�
 
 **Қолдау және баг-хаттар:** [қолдау нұсқауы](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
 
-## 📊 Changelog
+## 📊 Нұсқа тарихы
 
 [Changelog](../CHANGELOG.md) — әр реліз, барлық 12 тіл.
 
