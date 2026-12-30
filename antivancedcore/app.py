@@ -58,6 +58,7 @@ engine_menu: ttk.Combobox
 BRANDS: dict | None = None       # multi-brand registry, None in single-brand
 
 last_findings: list[str] = []
+busy: bool = False               # a scan/remove thread is in flight
 
 
 def t(key: str) -> str:
@@ -245,7 +246,15 @@ def scan_hijacks():
 
         run_in_ui(done)
 
-    threading.Thread(target=task, daemon=True).start()
+    def _task():
+        global busy
+        busy = True
+        try:
+            task()
+        finally:
+            busy = False
+
+    threading.Thread(target=_task, daemon=True).start()
 
 
 def _running_browsers() -> list[str]:
@@ -271,6 +280,10 @@ def _kill_browsers() -> None:
 
 def remove_hijacks():
     """Open the selection dialog for the last scan results."""
+    global busy
+    if busy:
+        update_status(t("status_searching"), STATUS_COLORS["info"])
+        return
     if not last_findings:
         scan_hijacks()
         return
@@ -316,6 +329,11 @@ def _remove_selected_task(selected: list[str]) -> None:
 
     run_in_ui(done)
     run_in_ui(scan_hijacks)
+
+    # (busy flag is managed by the calling thread wrappers in P1-3; the
+    # removal task runs inside the selection dialog's on_remove which is
+    # itself only reachable when the dialog was opened from a completed
+    # scan, so no extra guard is needed here.)
 
 
 def _open_selection_dialog(findings: list[str]) -> None:
@@ -699,6 +717,10 @@ def run(cfg: BrandConfig, profile_name: str, brands: dict | None = None) -> None
 
     def scan_selected_all():
         """Run the scan across every selected brand and aggregate findings."""
+        global busy
+        if busy:
+            update_status(t("status_searching"), STATUS_COLORS["info"])
+            return
         chosen = _selected_brand_cfgs()
         if not chosen:
             messagebox.showwarning(t("title"), t("select_none"))
@@ -732,7 +754,15 @@ def run(cfg: BrandConfig, profile_name: str, brands: dict | None = None) -> None
 
             run_in_ui(done)
 
-        threading.Thread(target=task, daemon=True).start()
+        def _task():
+            global busy
+            busy = True
+            try:
+                task()
+            finally:
+                busy = False
+
+        threading.Thread(target=_task, daemon=True).start()
 
     # Language selector: single dropdown, top-right
     lang_bar = ttk.Frame(root, padding=(20, 10, 20, 0))
