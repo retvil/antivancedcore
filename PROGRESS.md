@@ -192,3 +192,23 @@
   (0/153/153... substitutions, byte-verified). gen --check passes; no
   cross-brand contamination (qq still shows QQDisk, not BaiduDisk).
 - Full suite: 48 green.
+
+## 2026-12-30: REV-107 — file backups now actually restore (manifest gap)
+- Deep audit of the backup<->restore pairing found the critical gap:
+  backup.copy_file / backup.export_dir copied files into the session's files/
+  tree but never wrote the files/manifest.json that restore.py reads. So
+  registry keys and scheduled tasks restored fine, but every FILE/DIR backup
+  (browser profiles, hosts, Firefox prefs, Cookies, Extensions, install dirs)
+  was silently skipped at restore time - the 'reversible' guarantee held for
+  the registry but not for files.
+- Fix: backup._record_file now appends each copied file's {relpath-under-
+  files/ : original-absolute-path} entry to files/manifest.json, and
+  copy_file + export_dir call it. (A duplicate pre-existing export_dir def
+  that shadowed the manifest-writing one was also removed.)
+- Also paired the registry deletes in policies.remove_brand_search_policies
+  with a backup.export_key before winreg.DeleteValue (matching what the
+  detect engines' remove_policy_hijack already does).
+- 4 new tests (tests/test_backup_manifest.py) pin the round-trip:
+  copy_file writes the manifest, export_dir writes per-file entries,
+  restore() actually brings a deleted file back, and .reg imports still work.
+- Full suite: 48 -> 52 green.

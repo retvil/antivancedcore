@@ -15,6 +15,7 @@ import json
 import os
 import winreg
 
+import antivancedcore.backup as backup
 from antivancedcore.brand import BrandConfig
 from antivancedcore.engines import SearchEngine
 
@@ -185,6 +186,10 @@ def remove_brand_search_policies(cfg: BrandConfig) -> list[str]:
                             break
                 if not names_to_delete:
                     continue
+                # Back up the policy key before mutating it, so restore() can
+                # re-import it (the same guarantee remove_policy_hijack gives
+                # in the detect engines). No-op when no session is active.
+                backup.export_key(hive, policy_path)
                 with winreg.OpenKey(hive, policy_path, 0, winreg.KEY_SET_VALUE) as key:
                     for name in names_to_delete:
                         winreg.DeleteValue(key, name)

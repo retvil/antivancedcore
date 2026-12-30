@@ -9,6 +9,7 @@ Brand-specific paths are read from a :class:`~antivancedcore.brand.BrandConfig`
 so this module is shared verbatim by every Anti<Brand>Vanced product.
 """
 
+import json
 import os
 import shutil
 import subprocess
@@ -100,7 +101,11 @@ def export_key(hive: int, path: str) -> None:
 
 
 def copy_file(path: str | os.PathLike) -> None:
-    """Copy a file into the backup session folder (best-effort)."""
+    """Copy a file into the backup session folder (best-effort).
+
+    The file's original absolute path is recorded in files/manifest.json so
+    restore() can copy it back to exactly where it came from.
+    """
     try:
         src = Path(path)
         if not src.is_file():
@@ -108,6 +113,7 @@ def copy_file(path: str | os.PathLike) -> None:
         dest = _ensure_session() / "files"
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest / src.name)
+        _record_file(dest / src.name, src)
     except OSError:
         pass
 
@@ -116,7 +122,8 @@ def export_dir(path: str | os.PathLike) -> None:
     """Copy every file under a directory into the backup session folder.
 
     Relative structure is preserved under files/<dir name>/ so name
-    collisions between subdirectories cannot overwrite each other.
+    collisions between subdirectories cannot overwrite each other. Every
+    copied file is recorded in the manifest with its original absolute path.
     """
     try:
         src_root = Path(path)
@@ -128,6 +135,30 @@ def export_dir(path: str | os.PathLike) -> None:
                 dest = dest_root / src.relative_to(src_root)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dest)
+                _record_file(dest, src)
+    except OSError:
+        pass
+
+
+def _record_file(dest: Path, original: Path) -> None:
+    """Append one {relpath-under-files/ : original-absolute-path} entry to
+    files/manifest.json (best-effort; a manifest failure never blocks a copy)."""
+    files_root = _ensure_session() / "files"
+    rel = dest.relative_to(files_root).as_posix()
+    manifest = files_root / "manifest.json"
+    data: dict[str, str] = {}
+    if manifest.is_file():
+        try:
+            loaded = json.loads(manifest.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                data = {k: v for k, v in loaded.items()
+                        if isinstance(k, str) and isinstance(v, str)}
+        except (OSError, ValueError):
+            data = {}
+    data[rel] = str(original)
+    try:
+        manifest.write_text(json.dumps(data, ensure_ascii=False, indent=2),
+                            encoding="utf-8")
     except OSError:
         pass
 
