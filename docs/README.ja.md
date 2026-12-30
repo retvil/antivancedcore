@@ -6,7 +6,7 @@
 
 [🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | **[🇯🇵 日本語](README.ja.md)** | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
-## ✨ できること
+## ✨ なにをするか
 
 - 🧪 **ハイジャックベクターを検出** — ベンダーによってインストールされたブラウザのデフォルト設定、検索リダイレクトレジストリキー、起動タスク、サービス、および 10社のアジア市場ベンダー（Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group）の検索エンジン同意マーカー
 - 🧹 **バックアップと削除** — 各削除セッションはまずフルバックアップ（レジストリキー、タスク、ファイル）を書き込みます; 1クリックで復元
@@ -14,9 +14,9 @@
 - 👁️ **オプションの見守り** — 毎日のスケジュールタスクがポリシーを再適用します; ベンダーの夜間更新は軍拡競争に勝てません
 - 📄 **レポートと除外** — フル監査レポートをエクスポートします; 未チェックの項目は永続的な除外項目となり、今後のスキャンで自動的に外されます
 
-## 📖 使用方法
+## 🚀 使い方
 
-プリビルドバイナリ: [releases](https://github.com/retvil/antivancedcore/releases)。
+Prebuilt binaries: [releases](https://github.com/retvil/antivancedcore/releases).
 
 ### GUI (シングルブランドまたはマルチブランド)
 
@@ -25,7 +25,7 @@ antivancedcore.exe                     # ユニファイド EXE: 実行時に任
 antivancedcore.exe --list-engines      # バンドルされたブランドエンジンを一覧表示
 ```
 
-ブランドごとの EXE（`baidu-vanced.exe` など）も存在します — 下の[ブランド表](#ブランド)を参照。
+Per-brand EXEs (`baidu-vanced.exe` など) も存在します — 下の[ブランド表](#ブランド)を参照。
 
 ### CLI (対話非対応、Intune)
 
@@ -66,30 +66,30 @@ python brands/baidu/main.py --help
 - 🔐 **ポリシーのみ管理者権限** — スキャンは管理者なしで実行できます; レジストリ/ポリシー操作は管理者権限が必要です
 - 🏠 **完全ローカル** — すべてのステートは `%APPDATA%\AntiVancedCore\` に保持されます（バックアップ、除外、レポート）
 
-完全なフィロソフィー: [概要](ABOUT.md) · ヘルプ & バグ報告: [サポート](SUPPORT.md)
+完全なフィロソフィー: [概要](docs/ABOUT.md) · ヘルプ & バグ報告: [サポート](docs/SUPPORT.md)
 
-## ❓ よくある質問
+## ❓ FAQ
 
-**Q: 起動するには管理者権限が必要ですか？**
-A: いいえ。スキャンとレポートのエクスポートは通常のユーザーとして動作します。エンタープライズポリシーの書き込みとレジストリのクリーンアップのみ管理者が必要です。完全な機能セットには EXE を管理者として実行してください。
+**Q: 管理者権限が必要ですか？**
+A:いいえ。スキャンとレポートのエクスポートは通常のユーザーでも実行できます。レジストリ/ポリシーの操作は管理者権限が必要です。完全な機能を使用するには、EXEを管理者として実行してください。
 
 **Q: ベンダーの次の更新でハイジャックが戻ってきますか？**
-A: Watchdog がない場合はいえ — ベンダーの更新がベクターを再登録することがあります。**Watchdog**（Maintenance セクション）を有効にすると、検索ポリシーを毎日再適用します。それが本来の目的です。
+A:いいえ、ウォッチドッグ（メンテナンスセクション）を有効にすると、 daily にポリシーが再適用されます; それがその目的です。
 
-**Q: 何かトラブルが起きたらシステムは守られますか？**
-A: はい — 各削除セッションはまずバックアップを取ります。**バックアップを復元**すると、最後のセッションのレジストリキー、スケジュールタスク、ファイルが再インポートされます。手動復元の手順は [サポート](SUPPORT.md) を参照してください。
+**Q: システムがうまくいかない場合、私のシステムは保護されていますか？**
+A:はい — すべての削除セッションは最初にバックアップを取ります。バックアップを復元すると、最後のセッションのレジストリキー、スケジュールされたタスク、およびファイルが再インポートされます。手動復元パスについては[サポート]を参照してください。
 
-**Q: アプリは外部に通信しますか？**
-A: しません。テレメトリも自動更新もありません。唯一のネットワーク要求は、「新しいバージョンがあります」の任意チェックで、無視しても無効にしても構いません。
+**Q: これをホームに電話しますか？**
+Aいいえ。テレメトリと自動更新はありません。唯一のネットワークリクエストは、無視または無効化できるオプションの「新しいバージョンが利用可能」チェックです。
 
-**Q: 11 番目のブランドを追加できますか？**
-A: できます。`brands/<name>/` に `BrandConfig` と `<name>_detect.py` エンジンを追加し、`load_all_brands()`、`pyproject.toml`、ビルドスクリプトに登録します — コアは変更されません。
+**Q: 11番目のブランドを追加できますか？**
+Aはい。`brands/<name>/` ディレクトリに BrandConfig と `<name>_detect.py` エンジンを追加し、`load_all_brands()`、`pyproject.toml` およびビルドスクリプトで登録します — コアは変更されていません。
 
 ## 📥 インストール
 
-**プレビルド EXE（推奨）:** [releases](https://github.com/retvil/antivancedcore/releases) からダウンロード — `antivancedcore.exe`（全 10 ブランド）またはブランド別の `baidu-vanced.exe` など。
+**預先ビルドされた EXE (推奨):** [releases](https://github.com/retvil/antivancedcore/releases) からダウンロード — `antivancedcore.exe` (すべての 10 ブランド) または 1 つのブランド用の `baidu-vanced.exe`, 等。
 
-**ソースから（開発者 / Intune）:**
+**からソース (開発者 / Intune):**
 
 ```bash
 git clone https://github.com/retvil/antivancedcore
@@ -101,25 +101,25 @@ python build_all.py --multi      # -> dist/antivancedcore.exe
 ## 💻 ソースからビルド
 
 ```bash
-python build_all.py --clean         # すべて 10 のブランド -> dist/<brand>-vanced.exe
-python build_all.py baidu qq        # 選択されたブランドのみ
-python build_all.py --extended      # EXTENDED 版エントリポイント
-python build_all.py --multi         # ユニファイドマルチブランド EXE
-python verify_build.py --skip-gui   # dist/ の各 EXE でスモークテスト
-python -m pytest tests/ -q          # 22 件のテスト: i18n 対応 + ブランド接続
+python build_all.py --clean         # all 10 brands -> dist/<brand>-vanced.exe
+python build_all.py baidu qq        # selected brands only
+python build_all.py --extended      # EXTENDED edition entry points
+python build_all.py --multi         # unified multi-brand EXE
+python verify_build.py --skip-gui   # smoke-test every EXE in dist/
+python -m pytest tests/ -q          # 22 tests: i18n docs parity + brand wiring
 ```
 
 ## 🤝 貢献
 
-- バグ / 機能リクエストは [GitHub Issues](https://github.com/retvil/antivancedcore/issues) で報告
-- 翻訳は `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` および `antivancedcore/translations.py` に貢献
-- 新しいブランド（`BrandConfig` + 検出エンジン）や新しいスキャンベクターの提案も歓迎
+- バグ / 機能リクエストは [GitHub Issues](https://github.com/retvil/antivancedcore/issues) より報告してください
+- `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` および `antivancedcore/translations.py` への翻訳に貢献してください
+- 新しいブランド（`BrandConfig` + 検出エンジン）または新しいスキャンベクターを提案してください
 
-## 👤 著者 & サポート
+## 👤 Author & support
 
 **Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
 
-**サポート & バグ報告:** [サポートガイド](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+**サポート & バグ報告:** [SUPPORT.md](docs/SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
 
 ## 📊 チェンジログ
 
