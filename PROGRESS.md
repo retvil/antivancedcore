@@ -115,3 +115,14 @@
   scan_keyboard_layouts to mailru if Mail.ru/VK are ever found to register
   keyboard layouts. Tracked, not changed.
 - Full suite: 38 -> 41 green (+3 engine-shape tests).
+
+## 2026-12-30: CI completeness audit + gitignore repair (53a67b6)
+- tools/check_finding_coverage.py (every emitted finding prefix has a removal
+  handler, all 10 brands) was a standalone script never wired into CI. Added as
+  a step in .github/workflows/ci.yml between the two generator --check gates and
+  pytest. A brand that can detect but not remove a vector now fails the build.
+- Repaired .gitignore: a previous rewrite left only ".scratch/" in it, silently
+  un-ignoring __pycache__/, build/, dist/, *.egg-info/. Restored the original
+  7 entries and kept the .scratch/ rule (transient agent working area). Working
+  tree is clean again.
+- No behavior change; CI + hygiene only.
