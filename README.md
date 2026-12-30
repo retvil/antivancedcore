@@ -1,50 +1,50 @@
-# AntiVancedCore
+# 🧹 AntiVancedCore
 
-Single source of truth for the **Anti\<Brand\>Vanced** family — one shared core
-(`antivancedcore/`) plus one thin per-brand wrapper under `brands/`.
+[![Release](https://img.shields.io/github/v/release/retvil/antivancedcore?sort=date)](https://github.com/retvil/antivancedcore/releases) [![License MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![CI](https://github.com/retvil/antivancedcore/actions/workflows/ci.yml/badge.svg)](.github/workflows/ci.yml) [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](pyproject.toml) [![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-0078D6)](README.md)
 
-Removes a vendor's browser/search hijack vectors and hard-locks the default
-search engine via Windows enterprise policies. Previously this lived as 10
-separate GitHub forks; development now happens only here.
+**Single source of truth for the Anti\<Brand\>Vanced family** — one shared core (`antivancedcore/`) plus one thin per-brand wrapper under `brands/`. Removes a vendor's browser/search hijack vectors and hard-locks the default search engine via Windows enterprise policies.
 
-## Layout
+**[🇬🇧 English](README.md)** | [🇷🇺 Русский](docs/README.ru.md) | [🇺🇦 Українська](docs/README.uk.md) | [🇰🇿 Қазақша](docs/README.kk.md) | [🇩🇪 Deutsch](docs/README.de.md) | [🇫🇷 Français](docs/README.fr.md) | [🇪🇸 Español](docs/README.es.md) | [🇵🇱 Polski](docs/README.pl.md) | [🇹🇷 Türkçe](docs/README.tr.md) | [🇨🇳 中文](docs/README.zh.md) | [🇯🇵 日本語](docs/README.ja.md) | [🇹🇼 繁體中文](docs/README.zh-TW.md)
+
+## ✨ What it does
+
+- 🧪 **Detects hijack vectors** — vendor-installed browser defaults, search-redirect registry keys, startup tasks, services, and search-engine "consent" markers across 10 Asian-market vendors (Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group).
+- 🧹 **Removes them with a backup** — every removal session first writes a full backup (registry keys, tasks, files); one click restores it.
+- 🔒 **Hard-locks your default search engine** — applies a Windows enterprise policy (`HKLM` SearchFilter) so a vendor's updater can't silently take the search box back.
+- 👁️ **Optional watchdog** — a daily scheduled task re-applies the policy; a vendor's nightly update can't win the arms race.
+- 📄 **Reports & exclusions** — export a full audit report; anything you leave unchecked becomes a persistent exclusion, auto-deselected on future scans.
+
+## 📖 How to use
+
+Prebuilt binaries: [releases](https://github.com/retvil/antivancedcore/releases).
+
+### GUI (single-brand or multi-brand)
 
 ```
-antivancedcore/        brand-agnostic core (engines, policies, backup,
-                       exclusions, restore, updater, watchdog,
-                       products_detect, profiles, report, cli, app,
-                       translations — driven by BrandConfig)
-brands/
-  baidu/  sogou/  ant2345/  ucweb/  naver/
-  kakao/  qq/     wechat/   tencent/  mailru/
-    <brand>_detect.py   the brand's scan/remove engine
-    brand_config.py     CFG = BrandConfig(...) with all brand constants
-    main.py             VANCED edition entry point
-    main_extended.py    EXTENDED edition entry point
-tests/
-  test_brand.py         validates every brand's CFG + detect wiring
-  test_i18n.py          translation-key parity across 10 languages
-  test_core_wiring.py   runs the real scan for all 10 brands x 2 profiles
-tools/
-  check_core_detect_calls.py  bind every core -> detect call to its signature
-  check_detect_constants.py   every det.CONST exists in all 10 brands
-  check_finding_coverage.py   every emitted finding has a removal handler
+antivancedcore.exe                     # unified EXE: pick any of the 10 brands at runtime
+antivancedcore.exe --list-engines      # list bundled brand engines
 ```
 
-## How it works
+Per-brand EXEs (`baidu-vanced.exe`, …) also exist — see the [Brand table](#-brands) below.
 
-- Every brand ships a `BrandConfig` (in `brands/<name>/brand_config.py`) that
-  carries all brand-specific values: GitHub repo, `%APPDATA%` dir, process
-  kill-list, policy registry key + domain, watchdog task name, product markers,
-  Appx/DNS patterns, consent prefixes, and product names.
-- The core modules read **only** from that `BrandConfig`; the sole
-  brand-specific code left out of the core is the `<brand>_detect.py` engine.
-- `main.py` / `main_extended.py` call `app.run(CFG, "vanced"|"extended")`
-  (GUI) or `cli.main(CFG, argv)` (non-interactive / Intune).
+### CLI (non-interactive, Intune)
 
-## Brands
+```
+antivancedcore.exe --brand baidu --scan-only
+antivancedcore.exe --brand mailru --profile extended
+python brands/baidu/main.py --help
+```
 
-| dir | detect module | GitHub repo (archived) |
+### Editions
+
+One codebase, two entry points per brand:
+
+- **VANCED** (`main.py`) — the brand's browser and search hijack vectors.
+- **EXTENDED** (`main_extended.py`) — everything VANCED does, plus the brand's bundled products (mail clients, cloud drives, stores, local data dirs).
+
+## 🧩 Brands
+
+| dir | detect module | Archived fork |
 |---|---|---|
 | baidu | `baidu_detect` | retvil/AntiBaiduVanced |
 | sogou | `sogou_detect` | retvil/AntiSogouVanced |
@@ -57,48 +57,35 @@ tools/
 | tencent | `tencent_detect` | retvil/AntiTencentVideoVanced |
 | mailru | `mailru_detect` | retvil/AntiVKGroupVanced |
 
-## Run
+Each brand directory holds its `<brand>_detect.py` engine, a `BrandConfig` with all brand constants, and the `main.py` / `main_extended.py` entry points. The core reads **only** from the `BrandConfig` — the detect engine is the sole brand-specific code outside it.
 
-```bash
-python -m pytest tests/ -q          # 4 tests: i18n parity + brand wiring
-python brands/baidu/main.py         # GUI (VANCED)
-python brands/baidu/main.py --help  # CLI
-```
+## 🛡️ Safety model
 
-## Build
+- 💾 **Backup before delete** — registry, scheduled tasks and files are snapshotted into a backup folder; **Restore** re-imports everything.
+- 🚫 **No telemetry** — the app never phones home; the only network call is the optional GitHub release check.
+- 🔐 **Admin rights only for policy** — scan works without admin; registry/policy actions need administrator.
+- 🏠 **Local-only** — all state lives under `%APPDATA%\AntiVancedCore\` (backups, exclusions, reports).
+
+Full philosophy: [About](docs/ABOUT.md) · Help & bug reports: [Support](docs/SUPPORT.md)
+
+## 💻 Build from source
 
 ```bash
 pip install -e ".[dev]"
 python build_all.py --clean         # all 10 brands -> dist/<brand>-vanced.exe
 python build_all.py baidu qq        # selected brands only
-python build_all.py --extended      # EXTENDED edition entry points
-python verify_build.py              # smoke-test every EXE in dist/
-python verify_build.py --skip-gui   # CLI checks only (faster)
+python build_all.py --extended       # EXTENDED edition entry points
+python build_all.py --multi         # unified multi-brand EXE
+python verify_build.py --skip-gui   # smoke-test every EXE in dist/
+python -m pytest tests/ -q          # 16 tests: i18n parity + brand wiring
 ```
 
-Prebuilt binaries: [releases](https://github.com/retvil/antivancedcore/releases).
+## 📊 Changelog · 🤝 Support
 
-### Editions
+- [Changelog](CHANGELOG.md) — every release, all 12 languages.
+- [Support](docs/SUPPORT.md) — bug-report template, "did I break my system?" guide.
+- [About](docs/ABOUT.md) — what this is, why 10 forks became one repo.
 
-One codebase, two entry points per brand:
+## 📝 License
 
-- **VANCED** (`main.py`) — the brand's browser and search hijack vectors.
-- **EXTENDED** (`main_extended.py`) — everything VANCED does, plus the brand's
-  bundled products (mail clients, cloud drives, stores, local data dirs).
-
-Both editions share the core; only the scan scope and product name differ.
-
-### Unified multi-brand EXE
-
-`main_multi.py` bundles **all 10 brands into a single EXE** with a runtime
-brand picker — the user picks which vendor to find and remove, no separate
-download per brand.
-
-```
-antivancedcore.exe                     # GUI: brand picker at the top
-antivancedcore.exe --brand baidu --scan-only
-antivancedcore.exe --brand mailru --scan-only --profile extended
-antivancedcore.exe --list-engines
-```
-
-Build it with `python build_all.py --multi` -> `dist/antivancedcore.exe`.
+MIT — see [LICENSE](LICENSE).
