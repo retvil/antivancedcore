@@ -641,7 +641,7 @@ _FIREWALL_SCAN_PS = (
     "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
     "Get-NetFirewallRule | ForEach-Object {"
     " $n=$_.Name; $d=$_.DisplayName;"
-    " if (($n + ' ' + $d) -match 'uc|ucweb|ucbrowser|uc\.cn') { \"$n|$d\" } }"
+    r" if (($n + ' ' + $d) -match 'uc|ucweb|ucbrowser|uc\.cn') { \"$n|$d\" } }"
 )
 
 
@@ -882,7 +882,7 @@ _DEFENDER_SCAN_PS = (
     "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
     "$p = Get-MpPreference;"
     "($p.ExclusionPath + $p.ExclusionProcess + $p.ExclusionExtension)"
-    " | Where-Object { $_ -and ($_ -match 'uc|ucweb|ucbrowser|uc\.cn') }"
+    r" | Where-Object { $_ -and ($_ -match 'uc|ucweb|ucbrowser|uc\.cn') }"
 )
 
 

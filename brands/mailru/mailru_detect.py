@@ -670,7 +670,7 @@ _FIREWALL_SCAN_PS = (
     "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
     "Get-NetFirewallRule | ForEach-Object {"
     " $n=$_.Name; $d=$_.DisplayName;"
-    " if (($n + ' ' + $d) -match 'mail\\.ru|mailru|magent|icq|tamtam|vk\\.com|vkontakte|vkplay|mygames|облако') { \"$n|$d\" } }"
+    r" if (($n + ' ' + $d) -match 'mail\\.ru|mailru|magent|icq|tamtam|vk\\.com|vkontakte|vkplay|mygames|облако') { \"$n|$d\" } }"
 )
 
 
@@ -913,7 +913,7 @@ _DEFENDER_SCAN_PS = (
     "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
     "$p = Get-MpPreference;"
     "($p.ExclusionPath + $p.ExclusionProcess + $p.ExclusionExtension)"
-    " | Where-Object { $_ -and ($_ -match 'mail\\.ru|mailru|magent|icq|tamtam|vk\\.com|vkontakte|vkplay|mygames|облако') }"
+    r" | Where-Object { $_ -and ($_ -match 'mail\\.ru|mailru|magent|icq|tamtam|vk\\.com|vkontakte|vkplay|mygames|облако') }"
 )
 
 
