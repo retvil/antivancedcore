@@ -126,3 +126,24 @@
   7 entries and kept the .scratch/ rule (transient agent working area). Working
   tree is clean again.
 - No behavior change; CI + hygiene only.
+
+## 2026-12-30: multi-mode consent + exclusion regression (REV-102c)
+- Deep review of app.py's multi-brand GUI flow found a safety regression
+  introduced by P1-2's finding tagging: in multi-mode, the selection dialog
+  checked consent and persisted exclusions on the *tagged* string
+  ("[Baidu] DNS: ..."), which never matches startswith(CFG.consent_prefixes)
+  and never matches the stored untagged finding. Net effect: user-data vectors
+  (DNS/Cookies/Local data/Disk/Extension/Defender/Roaming) were removable in
+  multi-mode WITHOUT the explicit consent confirmation that single-mode
+  enforces, and "excluded" findings re-appeared on the next multi-scan
+  (stored tagged, looked up untagged).
+- Fix (behavior-preserving for single-mode): new remove_plan.resolve_findings()
+  maps each (possibly tagged) display string to (its BrandConfig, untagged
+  finding). _open_selection_dialog now resolves once up front and drives the
+  consent gate, exclusion load (per-brand files), on_exclude persistence, and
+  on_reset clear off the untagged finding + owning brand. remove_plan.plan_
+  removal (P1-2) already strips the tag for the actual removal dispatch.
+- 3 new tests (test_remove_plan.py): tagged->untagged+cfg mapping, unknown-tag
+  drop, and the consent regression assertion (a tagged user-data finding must
+  gate on its untagged form).
+- Full suite: 41 -> 44 green.

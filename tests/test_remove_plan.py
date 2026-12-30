@@ -90,3 +90,47 @@ def test_plan_removal_untagged_dropped_without_default():
     flat = [i for _cfg, items in plan for i in items]
     assert "Roaming: c" not in flat
     assert "Install path: X" in flat
+
+
+def test_resolve_findings_maps_tagged_to_untagged_with_brand_cfg():
+    baidu, qq = _cfg("Baidu"), _cfg("QQ")
+    registry = {"baidu": baidu, "qq": qq}
+    got = remove_plan.resolve_findings(
+        ["[Baidu] DNS: 1", "[QQ] Cookies: 2", "Roaming: 3"], registry, default_cfg=baidu
+    )
+    assert got["[Baidu] DNS: 1"] == (baidu, "DNS: 1")
+    assert got["[QQ] Cookies: 2"] == (qq, "Cookies: 2")
+    assert got["Roaming: 3"] == (baidu, "Roaming: 3")
+
+
+def test_resolve_findings_drops_unknown_tag():
+    registry = {"baidu": _cfg("Baidu")}
+    got = remove_plan.resolve_findings(
+        ["[Ghost] DNS: 1", "[Baidu] DNS: 2"], registry, default_cfg=registry["baidu"]
+    )
+    assert "[Ghost] DNS: 1" not in got
+    assert got["[Baidu] DNS: 2"][0].name == "Baidu"
+
+
+def test_multi_mode_tagged_userdata_finding_triggers_consent_prefix():
+    """A tagged consent-gated finding must resolve to a consent prefix on the
+    untagged string + its brand's consent_prefixes (the safety regression)."""
+    from brands.baidu.brand_config import CFG as baidu_cfg
+    from brands.qq.brand_config import CFG as qq_cfg
+
+    registry = {"baidu": baidu_cfg, "qq": qq_cfg}
+    resolved = remove_plan.resolve_findings(
+        ["[Baidu] DNS: 77.88.8.1", "[QQ] Cookies: qq.com"],
+        registry,
+        default_cfg=baidu_cfg,
+    )
+
+    def needs_consent(f):
+        cfg, untagged = resolved[f]
+        return untagged.startswith(cfg.consent_prefixes)
+
+    for f in ("[Baidu] DNS: 77.88.8.1", "[QQ] Cookies: qq.com"):
+        # The raw tagged string does NOT start with a consent prefix...
+        assert not f.startswith(baidu_cfg.consent_prefixes), "raw tagged string should not match"
+        # ...but the untagged form does - the gate the dialog must use.
+        assert needs_consent(f), f"{f} should need consent via its untagged form"

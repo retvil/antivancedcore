@@ -90,3 +90,31 @@ def plan_removal(
         elif default_cfg is not None:
             _append(default_cfg, items)
     return plan
+
+def resolve_findings(
+    findings: list[str],
+    registry: dict[str, BrandConfig],
+    default_cfg: BrandConfig | None = None,
+) -> dict[str, tuple[BrandConfig, str]]:
+    """Map each (possibly tagged) display string to (its BrandConfig, untagged finding).
+
+    Used by the selection dialog so per-brand logic (the consent gate,
+    exclusion persistence) operates on the *untagged* finding and the owning
+    brand's config - not on the raw tagged display string. A tagged finding
+    resolves to its brand's config; an untagged one resolves to default_cfg
+    (the active CFG in single-brand mode). Unknown tags are skipped, mirroring
+    plan_removal.
+    """
+    out: dict[str, tuple[BrandConfig, str]] = {}
+    for finding in findings:
+        m = _TAG_RE.match(finding)
+        if m:
+            cfg = resolve_brand(m.group(1), registry)
+            if cfg is None:
+                continue
+            out[finding] = (cfg, m.group(2))
+        else:
+            if default_cfg is None:
+                continue
+            out[finding] = (default_cfg, finding)
+    return out

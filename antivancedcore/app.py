@@ -337,8 +337,18 @@ def _remove_selected_task(selected: list[str]) -> None:
 
 
 def _open_selection_dialog(findings: list[str]) -> None:
-    """Modal dialog: pick findings to remove, manage exclusions."""
-    excluded = exclusions.load(CFG)
+    """Modal dialog: pick findings to remove, manage exclusions.
+
+    In multi-mode each finding is a tagged display string ("[Brand] ...").
+    Per-brand operations (consent gate, exclusion persistence) must act on
+    the *untagged* finding plus its owning brand's config, not the raw tagged
+    string, so we resolve the mapping once up front via remove_plan.
+    """
+    import antivancedcore.remove_plan as remove_plan
+
+    resolved = remove_plan.resolve_findings(findings, BRANDS or {}, default_cfg=CFG)
+    # Per-brand exclusion sets, keyed by cfg, loaded once for the default check.
+    excluded_by_cfg = {cfg: exclusions.load(cfg) for cfg in set(c for c, _ in resolved.values())}
     dialog = ttk.Toplevel(title=t("select_title"), size=(620, 520), minsize=(520, 420))
     dialog.transient(root)
     dialog.grab_set()
@@ -374,7 +384,14 @@ def _open_selection_dialog(findings: list[str]) -> None:
 
     vars_by_finding: dict[str, tk.BooleanVar] = {}
     for finding in findings:
-        var = tk.BooleanVar(value=not exclusions.is_excluded(CFG, finding, excluded))
+        entry = resolved.get(finding)
+        if entry is None:
+            var = tk.BooleanVar(value=False)
+        else:
+            cfg, untagged = entry
+            var = tk.BooleanVar(
+                value=not exclusions.is_excluded(cfg, untagged, excluded_by_cfg[cfg])
+            )
         vars_by_finding[finding] = var
         tk.Checkbutton(
             list_frame,
@@ -399,7 +416,15 @@ def _open_selection_dialog(findings: list[str]) -> None:
         if not selected:
             messagebox.showinfo(t("select_title"), t("select_none"), parent=dialog)
             return
-        if any(f.startswith(CFG.consent_prefixes) for f in selected):
+        # Consent gate per owning brand: a user-data vector must still ask for
+        # explicit confirmation in multi-mode, exactly as it does in single-mode.
+        def _needs_consent(f: str) -> bool:
+            entry = resolved.get(f)
+            if entry is None:
+                return f.startswith(CFG.consent_prefixes)
+            cfg, untagged = entry
+            return untagged.startswith(cfg.consent_prefixes)
+        if any(_needs_consent(f) for f in selected):
             if not messagebox.askyesno(t("title"), t("consent_confirm"), parent=dialog):
                 return
         running = _running_browsers()
@@ -413,11 +438,18 @@ def _open_selection_dialog(findings: list[str]) -> None:
     def on_exclude():
         unchecked = [f for f, var in vars_by_finding.items() if not var.get()]
         for finding in unchecked:
-            exclusions.add(CFG, finding)
+            entry = resolved.get(finding)
+            if entry is None:
+                exclusions.add(CFG, finding)
+            else:
+                cfg, untagged = entry
+                exclusions.add(cfg, untagged)
         update_status(t("exclusions_saved").format(len(unchecked)), STATUS_COLORS["info"])
 
     def on_reset():
-        exclusions.clear(CFG)
+        targets = set(excluded_by_cfg) if excluded_by_cfg else {CFG}
+        for cfg in targets:
+            exclusions.clear(cfg)
         for var in vars_by_finding.values():
             var.set(True)
         update_status(t("exclusions_cleared"), STATUS_COLORS["info"])
