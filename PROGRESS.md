@@ -49,3 +49,50 @@
 - tools/gen_brand_entries.py: single template -> 20 per-brand entry points (main.py / main_extended.py x 10 brands); --check mode wired into CI so hand-edits that drift an entry point fail the build (REV-023).
 - Raw-ified two leftover non-raw docstrings (brand.py base_dir, products_detect._product_roots) - suite now reports 0 warnings.
 - Full suite: 22 passed, 0 warnings. All 20 entry points in sync. Ready for push.
+
+## 2026-12-30: P2-2 detect-engine single-source generator (REV-101/105)
+- The 9 uniform brands (baidu/sogou/ant2345/ucweb/naver/kakao/qq/wechat/tencent)
+  carry 153 brand-specific lines each; the rest of the ~1767-line engine is
+  identical. tools/gen_detect_engines.py + auto-derived tools/detect_engine_data.py
+  make the baidu engine the canonical template; each brand renders from it.
+- tools/gen_detect_engines.py --check wired into CI (alongside gen_brand_entries --check).
+- Byte-identity verified: regenerating all 9 reproduces the committed files exactly
+  (git status clean). Drift-detection exercised: a mutated qq line is caught by
+  --check and restored by regenerate.
+- mailru remains hand-maintained (different step set: no scan_keyboard_layouts,
+  adds scan_mailto_hijack).
+- Full suite: 22 -> 22 green. Committed 7baf44d.
+
+## 2026-12-30: P1 — updater pre-release guard (REV-103) + multi-brand removal routing (REV-102)
+- P1-1: fetch_latest_version now walks /releases, skipping prerelease/draft tags,
+  with /releases/latest as a fallback. 4 new tests (test_updater_prerelease.py).
+- P1-2 (new finding): in multi-brand mode scan_selected_all tags every finding
+  "[Brand] ..." but the removal path routed them all to the single global CFG
+  engine, whose startswith-based dispatch never matched a tagged string, so
+  removal silently no-opped. New antivancedcore/remove_plan.py (split_tagged /
+  resolve_brand / plan_removal) routes each tagged finding to its own brand's
+  detect module; app._remove_selected_task uses the plan when BRANDS is set.
+  7 new tests (test_remove_plan.py).
+- Full suite: 22 -> 33 green. Committed f79c2bc.
+
+## 2026-12-30: P1-3 — GUI race guard (REV-102)
+- Module-level busy flag in app.py: thread wrappers for scan_hijacks /
+  scan_selected_all set busy=True on start, busy=False in finally. Entry points
+  scan_selected_all and remove_hijacks refuse to start when busy, preventing a
+  second scan or a brand switch from racing on last_findings / CFG rebind.
+- 4 AST tests (test_busy_guard.py) verify the structural invariant (flag exists,
+  wrappers set/clear it, entry points check it) — tkinter can't be driven
+  headlessly in CI, so this is a deterministic structural check.
+- Full suite: 33 -> 37 green. Committed e83bdb9.
+
+## 2026-12-30: S10 — pywinauto headless GUI smoke test (REV-102 follow-up)
+- pywinauto 0.6.9 added to [dev] optional-deps (BSD-3-Clause license,
+  active as of 2026-11). Test-only dependency; not in the runtime install.
+- tests/test_gui_smoke.py: launches the real app.run() in a background thread,
+  attaches to the tkinter window via pywinauto's UIA Desktop, asserts the
+  window text is readable (event loop alive), then schedules root.quit from
+  the Tk main thread so the mainloop unblocks. Skips cleanly on non-Windows
+  or when pywinauto is absent (plain 'pip install -e .' users who skipped
+  the [dev] extra).
+- Full suite: 37 -> 38 green (38 passed on the Windows dev box; on a headless
+  Linux CI runner the GUI smoke test skips, leaving 37).
