@@ -7,6 +7,8 @@ Scan returns a list of human-readable findings. Each check is independent;
 a failing check is skipped silently (missing keys/profiles are normal).
 """
 
+from __future__ import annotations
+
 import csv
 import io
 import json
@@ -20,6 +22,7 @@ import zipfile
 from pathlib import Path
 
 import antivancedcore.backup as backup
+from antivancedcore.brand import BrandConfig
 import antivancedcore.products_detect as products_detect
 import antivancedcore.profiles as profiles
 
@@ -1856,21 +1859,26 @@ def _remove_one(finding: str, removed: list[str], failed: list[str]) -> None:
         failed.append(finding)
 
 
-def remove_selected(selected: list[str]) -> tuple[list[str], list[str]]:
+def remove_selected(selected: list[str], cfg: BrandConfig) -> tuple[list[str], list[str]]:
     """Remove exactly the findings the user selected in the dialog.
 
     A backup session is opened first; every key/file touched is exported
     into it before deletion.
 
+    Args:
+        selected: Findings to remove.
+        cfg: Brand configuration (drives the backup session location).
+
     Returns:
         (removed, failed) lists of human-readable descriptions.
     """
-    backup.start_session()
+    backup.start_session(cfg)
     removed: list[str] = []
     failed: list[str] = []
     for finding in selected:
         _remove_one(finding, removed, failed)
     backup.log_action(
+        cfg,
         f"remove_selected: {len(selected)} selected, removed={len(removed)} failed={len(failed)}"
     )
     return removed, failed

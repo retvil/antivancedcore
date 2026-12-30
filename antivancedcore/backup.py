@@ -26,9 +26,16 @@ _HIVE_NAMES = {
 _session_dir: Path | None = None
 
 
-def start_session(cfg: BrandConfig) -> Path:
-    """Open a new backup session folder (one per removal run)."""
+def start_session(cfg: BrandConfig, force_new: bool = False) -> Path:
+    """Open a backup session folder (one per removal run).
+
+    Idempotent by default: a second call within the same run reuses the active
+    session so the CLI and the detect engine don't each allocate a fresh
+    timestamped dir. Pass ``force_new=True`` to start a brand-new session.
+    """
     global _session_dir
+    if _session_dir is not None and not force_new:
+        return _session_dir
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     _session_dir = cfg.base_dir / "backup" / stamp
     return _session_dir

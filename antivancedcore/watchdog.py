@@ -32,10 +32,14 @@ def is_installed(cfg: BrandConfig) -> bool:
 
 
 def _exe_path() -> str:
-    """Prefer the frozen EXE so a daily task works without Python."""
+    """Prefer the frozen EXE so a daily task works without Python.
+
+    Dev (non-frozen) mode points at the unified multi-brand entry point, not
+    a per-brand main.py that doesn't exist at the repo root.
+    """
     if getattr(sys, "frozen", False):
         return sys.executable
-    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "main.py")
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "main_multi.py")
 
 
 def install(cfg: BrandConfig, engine_name: str) -> str:

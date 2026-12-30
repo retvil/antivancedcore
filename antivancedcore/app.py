@@ -278,7 +278,7 @@ def remove_hijacks():
 
 def _remove_selected_task(selected: list[str]) -> None:
     """Background removal of the user-selected findings + result reporting."""
-    removed, failed = _detect().remove_selected(selected)
+    removed, failed = _detect().remove_selected(selected, CFG)
 
     def done():
         if removed:

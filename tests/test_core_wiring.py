@@ -154,7 +154,11 @@ def test_brand_paths_resolves_for_every_brand(monkeypatch):
 
 
 def test_remove_selected_arity_matches_every_brand():
-    """The core must call remove_selected(selected); the engines take one arg."""
+    """The core must call remove_selected(selected, cfg); the engines take two.
+
+    REV-001: the cfg parameter drives the backup session location; the core
+    (cli._cmd_apply / app._remove_selected_task) passes it through.
+    """
     for brand in BRANDS:
         det = _detect(brand)
         params = list(inspect.signature(det.remove_selected).parameters.values())
@@ -162,9 +166,9 @@ def test_remove_selected_arity_matches_every_brand():
             p for p in params
             if p.kind in (p.POSITIONAL_ONLY, p.POSITIONAL_OR_KEYWORD)
         ]
-        assert len(positional) == 1, (
-            f"{brand}: remove_selected expects {len(positional)} positional args, "
-            "core passes one"
+        assert len(positional) == 2, (
+            f"{brand}: remove_selected expects {len(positional)} positional args "
+            "(selected, cfg), core passes two"
         )
 
 

@@ -86,7 +86,7 @@ def _cmd_apply(cfg, args) -> int:
         selected = findings
     else:
         selected = [f for f in findings if not f.startswith(det.CONSENT_PREFIXES)]
-    removed, failed = det.remove_selected(selected)
+    removed, failed = det.remove_selected(selected, cfg)
     print(f"removed: {len(removed)} failed: {len(failed)}")
 
     # Apply policy
