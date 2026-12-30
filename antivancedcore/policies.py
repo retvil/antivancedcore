@@ -97,6 +97,10 @@ def apply_chromium(
         if not policy_path:
             continue
         try:
+            # Snapshot the existing policy key (if any) so a restore can undo
+            # this enforcement. No-op when the key is absent or no session is
+            # open; a failed export never blocks the apply.
+            backup.export_key(winreg.HKEY_LOCAL_MACHINE, policy_path)
             _set_policy_values(policy_path, engine)
             applied.append(browser)
         except OSError:
@@ -142,6 +146,10 @@ def apply_firefox(engine: SearchEngine) -> tuple[list[str], list[str]]:
         policies_file = os.path.join(dist_dir, "policies.json")
         try:
             os.makedirs(dist_dir, exist_ok=True)
+            if os.path.isfile(policies_file):
+                # A prior policies.json (enterprise or earlier run) would be
+                # clobbered; back it up so restore() can bring it back.
+                backup.copy_file(policies_file)
             with open(policies_file, "w", encoding="utf-8") as fh:
                 json.dump(document, fh, indent=2, ensure_ascii=False)
             applied.append(root)

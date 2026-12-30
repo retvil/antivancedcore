@@ -83,9 +83,14 @@ def log_action(cfg: BrandConfig, message: str) -> None:
 
 
 def export_key(hive: int, path: str) -> None:
-    """Export a registry key (with subkeys) to a .reg file (best-effort)."""
+    """Export a registry key (with subkeys) to a .reg file (best-effort).
+
+    No-op when no session is open.
+    """
+    if _session_dir is None:
+        return
     try:
-        dest = _ensure_session()
+        dest = _session_dir
         dest.mkdir(parents=True, exist_ok=True)
         hive_name = _HIVE_NAMES.get(hive, "HKU")
         safe = path.replace("\\", "_")
@@ -104,13 +109,16 @@ def copy_file(path: str | os.PathLike) -> None:
     """Copy a file into the backup session folder (best-effort).
 
     The file's original absolute path is recorded in files/manifest.json so
-    restore() can copy it back to exactly where it came from.
+    restore() can copy it back to exactly where it came from. No-op when no
+    session is open.
     """
+    if _session_dir is None:
+        return
     try:
         src = Path(path)
         if not src.is_file():
             return
-        dest = _ensure_session() / "files"
+        dest = _session_dir / "files"
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dest / src.name)
         _record_file(dest / src.name, src)
@@ -124,12 +132,15 @@ def export_dir(path: str | os.PathLike) -> None:
     Relative structure is preserved under files/<dir name>/ so name
     collisions between subdirectories cannot overwrite each other. Every
     copied file is recorded in the manifest with its original absolute path.
+    No-op when no session is open.
     """
+    if _session_dir is None:
+        return
     try:
         src_root = Path(path)
         if not src_root.is_dir():
             return
-        dest_root = _ensure_session() / "files" / src_root.name
+        dest_root = _session_dir / "files" / src_root.name
         for src in src_root.rglob("*"):
             if src.is_file():
                 dest = dest_root / src.relative_to(src_root)
@@ -143,7 +154,9 @@ def export_dir(path: str | os.PathLike) -> None:
 def _record_file(dest: Path, original: Path) -> None:
     """Append one {relpath-under-files/ : original-absolute-path} entry to
     files/manifest.json (best-effort; a manifest failure never blocks a copy)."""
-    files_root = _ensure_session() / "files"
+    if _session_dir is None:
+        return
+    files_root = _session_dir / "files"
     rel = dest.relative_to(files_root).as_posix()
     manifest = files_root / "manifest.json"
     data: dict[str, str] = {}
@@ -164,9 +177,14 @@ def _record_file(dest: Path, original: Path) -> None:
 
 
 def save_task_xml(task_name: str) -> None:
-    """Save a scheduled task definition as XML before deleting it."""
+    """Save a scheduled task definition as XML before deleting it.
+
+    No-op when no session is open.
+    """
+    if _session_dir is None:
+        return
     try:
-        dest = _ensure_session()
+        dest = _session_dir
         dest.mkdir(parents=True, exist_ok=True)
         safe = task_name.strip("\\").replace("\\", "_").replace("/", "_")
         out = dest / f"task_{safe}.xml"

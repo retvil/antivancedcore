@@ -476,6 +476,9 @@ def apply_search_policy():
     engine = engines.get_engine(engine_name)
 
     def task():
+        # Open a session so apply_*'s backup-before-write calls have a target
+        # folder (REV-108). Idempotent per brand; no-op if one is already open.
+        backup.start_session(CFG)
         applied, failed = policies.apply_chromium(CFG, engine)
         ff_applied, ff_failed = policies.apply_firefox(engine)
         applied += ff_applied

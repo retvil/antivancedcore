@@ -93,6 +93,7 @@ def _cmd_apply(cfg, args) -> int:
     pfailed: list[str] = []
     if args.apply_policy:
         engine = engines.get_engine(args.apply_policy)
+        backup.start_session(cfg)
         applied, pfailed = policies.apply_chromium(cfg, engine)
         ff_applied, ff_failed = policies.apply_firefox(engine)
         applied += ff_applied
