@@ -5,3 +5,6 @@ __pycache__/
 .mypy_cache/
 build/
 dist/
+
+# Transient agent working area (plans, scratch notes). Not part of the repo.
+.scratch/

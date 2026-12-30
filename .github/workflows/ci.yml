@@ -14,4 +14,6 @@ jobs:
       - run: python tools/gen_brand_entries.py --check
       # Fail if any uniform detect engine drifted from the P2-2 template+data.
       - run: python tools/gen_detect_engines.py --check
+      # Fail if any brand emits a finding prefix it cannot remove (completeness).
+      - run: python tools/check_finding_coverage.py
       - run: pytest tests/ -q
