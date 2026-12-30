@@ -15,3 +15,4 @@
 ## Progress log
 
 - 2026-12-30: TODO.md + PROGRESS.md created. 10 doc i18n tasks defined from find-github-oss model. GUI i18n already at 12 langs (commit a645e0f).
+## 2026-12-30: items 1-4 done - CHANGELOG.md, README.md, docs/ABOUT.md, docs/SUPPORT.md (EN) committed: fce400b, 7d98e69
