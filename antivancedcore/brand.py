@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class BrandConfig:
     """All brand-specific constants for one Anti<Brand>Vanced product.
 
@@ -59,6 +59,23 @@ class BrandConfig:
     def base_dir(self) -> Path:
         """%APPDATA%\<appdata_dir> — shared by backup/exclusions/restore/watchdog."""
         return Path(os.environ.get("APPDATA", "")) / self.appdata_dir
+
+    def __post_init__(self) -> None:
+        """Validate brand constants that later get interpolated into commands.
+
+        ``appx_match_pattern`` is embedded into a PowerShell one-liner
+        (products_detect._store_apps_ps); a broken pattern would either crash
+        the scan or open an injection gap, so it must compile up front.
+        """
+        import re
+
+        if self.appx_match_pattern:
+            try:
+                re.compile(self.appx_match_pattern)
+            except re.error as exc:
+                raise ValueError(
+                    f"{self.name}: invalid appx_match_pattern {self.appx_match_pattern!r}: {exc}"
+                ) from exc
 
     @property
     def log_file(self) -> Path:

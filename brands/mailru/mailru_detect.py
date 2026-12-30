@@ -23,6 +23,16 @@ from pathlib import Path
 
 import antivancedcore.backup as backup
 from antivancedcore.brand import BrandConfig
+from antivancedcore import detect_common as common
+_reg_enum_values = common.reg_enum_values
+_reg_enum_subkey_names = common.reg_enum_subkey_names
+_reg_get_string = common.reg_get_string
+_reg_enum_value_names = common.reg_enum_value_names
+_ps_run = common.ps_run
+_decode_schtasks = common.decode_schtasks
+_lz4_block_decompress = common.lz4_block_decompress
+_reg_delete_tree = common.reg_delete_tree
+_HIVES = common.HIVES
 import antivancedcore.products_detect as products_detect
 import antivancedcore.profiles as profiles
 
@@ -95,80 +105,6 @@ def _is_mailru(text: str) -> bool:
     if lowered in _MAILRU_EXACT_NAMES:
         return True
     return any(marker in lowered for marker in MAILRU_MARKERS)
-
-
-def _reg_enum_values(hive: int, path: str) -> list[tuple[str, str]]:
-    """Return (name, value) string pairs; empty list on any error."""
-    try:
-        with winreg.OpenKey(hive, path, 0, winreg.KEY_READ) as key:
-            result = []
-            i = 0
-            while True:
-                try:
-                    name, value, _ = winreg.EnumValue(key, i)
-                    if isinstance(value, str):
-                        result.append((name, value))
-                    i += 1
-                except OSError:
-                    break
-            return result
-    except OSError:
-        return []
-
-
-def _reg_enum_subkey_names(hive: int, path: str) -> list[str]:
-    try:
-        with winreg.OpenKey(hive, path, 0, winreg.KEY_READ) as key:
-            names = []
-            i = 0
-            while True:
-                try:
-                    names.append(winreg.EnumKey(key, i))
-                    i += 1
-                except OSError:
-                    break
-            return names
-    except OSError:
-        return []
-
-
-def _reg_get_string(hive: int, path: str, value_name: str) -> str | None:
-    try:
-        with winreg.OpenKey(hive, path, 0, winreg.KEY_READ) as key:
-            value, _ = winreg.QueryValueEx(key, value_name)
-            return value if isinstance(value, str) else None
-    except OSError:
-        return None
-
-
-def _reg_enum_value_names(hive: int, path: str) -> list[str]:
-    """Value names of any type (unlike _reg_enum_values, which keeps strings only)."""
-    try:
-        with winreg.OpenKey(hive, path, 0, winreg.KEY_READ) as key:
-            names = []
-            i = 0
-            while True:
-                try:
-                    names.append(winreg.EnumValue(key, i)[0])
-                    i += 1
-                except OSError:
-                    break
-            return names
-    except OSError:
-        return []
-
-
-def _ps_run(script: str) -> str:
-    """Run a PowerShell snippet and return its stdout decoded as UTF-8."""
-    try:
-        proc = subprocess.run(
-            ["powershell", "-NoProfile", "-Command", script],
-            capture_output=True,
-            timeout=120,
-        )
-    except (OSError, subprocess.SubprocessError):
-        return ""
-    return proc.stdout.decode("utf-8", errors="replace")
 
 
 def scan_install_paths() -> list[str]:
@@ -372,44 +308,6 @@ def scan_web_data_keywords() -> list[str]:
     return found
 
 
-def _lz4_block_decompress(data: bytes, uncompressed_size: int) -> bytes:
-    """Minimal LZ4 block decompressor (enough for Firefox mozlz4 files)."""
-    out = bytearray()
-    src = 0
-    while len(out) < uncompressed_size and src < len(data):
-        token = data[src]
-        src += 1
-        literal_len = token >> 4
-        if literal_len == 15:
-            while True:
-                extra = data[src]
-                src += 1
-                literal_len += extra
-                if extra != 255:
-                    break
-        out += data[src:src + literal_len]
-        src += literal_len
-        if src >= len(data) or len(out) >= uncompressed_size:
-            break
-        offset = struct.unpack_from("<H", data, src)[0]
-        src += 2
-        if offset == 0 or offset > len(out):
-            raise ValueError("corrupt LZ4 block: invalid match offset")
-        match_len = token & 0x0F
-        if match_len == 15:
-            while True:
-                extra = data[src]
-                src += 1
-                match_len += extra
-                if extra != 255:
-                    break
-        match_len += 4
-        match_start = len(out) - offset
-        for i in range(match_len):
-            out.append(out[match_start + i])
-    return bytes(out)
-
-
 def _firefox_profile_roots() -> list[Path]:
     """Profile directories of Firefox-family browsers (Firefox, Waterfox)."""
     appdata = os.environ.get("APPDATA", "")
@@ -507,16 +405,6 @@ def scan_autostart() -> list[str]:
             if _is_mailru(name) or _is_mailru(value):
                 found.append(f"{path}\\{name} = {value}")
     return found
-
-
-def _decode_schtasks(raw: bytes) -> str:
-    """Decode schtasks CSV output (OEM codepage on most systems)."""
-    for encoding in ("utf-8", "cp866", "cp1251"):
-        try:
-            return raw.decode(encoding)
-        except UnicodeDecodeError:
-            continue
-    return raw.decode("utf-8", errors="replace")
 
 
 def scan_scheduled_tasks() -> list[str]:
@@ -1092,21 +980,6 @@ def scan_all(profile: str | None = None, cfg=None) -> list[str]:
 # Every remover returns (removed, failed) lists of human-readable descriptions.
 
 
-def _reg_delete_tree(hive: int, path: str) -> None:
-    """Recursively delete a registry key with all its subkeys."""
-    try:
-        with winreg.OpenKey(hive, path, 0, winreg.KEY_ALL_ACCESS) as key:
-            while True:
-                try:
-                    subkey = winreg.EnumKey(key, 0)
-                except OSError:
-                    break
-                _reg_delete_tree(hive, f"{path}\\{subkey}")
-        winreg.DeleteKey(hive, path)
-    except OSError as exc:
-        raise OSError(f"{path}: {exc}") from exc
-
-
 def remove_install_paths() -> tuple[list[str], list[str]]:
     """Delete Mail.ru Agent / VK Messenger installation directories from disk."""
     removed: list[str] = []
@@ -1419,7 +1292,6 @@ def remove_all_hijacks() -> tuple[list[str], list[str]]:
 # --- Per-item removal (selection dialog) -----------------------------------------
 # Every finding string from scan_all() can be removed individually.
 
-_HIVES = (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER)
 
 
 def _delete_tree_any_hive(rel_path: str) -> bool:
