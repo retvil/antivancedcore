@@ -1,6 +1,6 @@
 # 📋 Historia zmian
 
-[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | **[🇵🇱 Polski](CHANGELOG.pl.md)** | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | **[🇵🇱 Polski](CHANGELOG.pl.md)** | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] - 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **Watchdog** — opcjonalne codzienne zadanie ponownie stosuje politykę wyszukiwarki, by updater dostawcy nie mógł wygrać.
 - 📄 **Eksport raportu** — pełny raport skanowania/usuwania eksportowany do pliku do celów audytowych lub wsparcia.
 
+- 🌍 **i18n** — GUI w 12 językach, pełność kluczy egzekwowana testami.
 ## [0.9.0] - 2026-11-20
 
 - 🔧 Poprawki zamrożonego EXE: rozwiązywanie modułu detekcji marki i kwalifikowane importy rdzenia, by każdy build PyInstaller działał samodzielnie.

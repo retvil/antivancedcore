@@ -4,7 +4,7 @@
 
 **Anti\<Brand\>Vanced отбасы үшін жалғыз расмь дерек көзі** — бір ортақ ядро (`antivancedcore/`) және `brands/` ішінде әр бренд үшін жұқа бір қаптама. Саттың браузер мен іздеуді тартып алудың векторларын жойып, Windows кәсіпорын саясаттары арқылы таңбалған іздеу жүйесін қатты бекітеді.
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | **[🇰🇿 Қазақша](README.kk.md)** | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇯🇵 日本語](README.ja.md) | [🇹🇼 繁體中文](README.zh-TW.md)
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | **[🇰🇿 Қазақша](README.kk.md)** | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Не істейді
 

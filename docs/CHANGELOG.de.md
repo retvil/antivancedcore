@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | **[🇩🇪 Deutsch](CHANGELOG.de.md)** | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | **[🇩🇪 Deutsch](CHANGELOG.de.md)** | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] - 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **Watchdog** — optionale tägliche Task, die die Suchrichtlinie erneut anwendet, damit der Anbieter-Update nicht gewinnen kann.
 - 📄 **Berichtsexport** — ein vollständiger Scan/Entfernungsbericht wird als Datei exportiert, für Audit oder Support.
 
+- 🌍 **i18n** — GUI in 12 Sprachen lokalisiert, Schlüsselvollständigkeit durch Tests gesichert.
 ## [0.9.0] - 2026-11-20
 
 - 🔧 Fixed-EXE-Behebungen: Auflösung des Marken-Detect-Moduls und qualifizierte Kern-Imports, damit jeder PyInstaller-Build eigenständig funktioniert.

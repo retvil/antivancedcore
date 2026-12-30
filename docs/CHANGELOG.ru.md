@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-[🇬🇧 English](CHANGELOG.md) | **[🇷🇺 Русский](CHANGELOG.ru.md)** | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | **[🇷🇺 Русский](CHANGELOG.ru.md)** | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] — 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **Watchdog** — необязательная ежедневная задача повторно применяет политику поисковой системы, чтобы обновлятор поставщика не выиграл.
 - 📄 **Экспорт отчёта** — полный отчёт сканирования/удаления экспортируется в файл для аудита или поддержки.
 
+- 🌍 **i18n** — GUI локализовано на 12 языков, полнота ключей проверяется тестами.
 ## [0.9.0] — 2026-11-20
 
 - 🔧 Поправки замороженных EXE: разрешение брендовых модулей обнаружения и квалифицированные импорты ядра, чтобы каждая PyInstaller-сборка работала автономно.

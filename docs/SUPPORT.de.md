@@ -1,6 +1,6 @@
 # 🤝 Support & Feedback
 
-[🇬🇧 English](docs/SUPPORT.md) | [🇷🇺 Русский](SUPPORT.ru.md) | [🇺🇦 Українська](SUPPORT.uk.md) | [🇰🇿 Қазақша](SUPPORT.kk.md) | **[🇩🇪 Deutsch](SUPPORT.de.md)** | [🇫🇷 Français](SUPPORT.fr.md) | [🇪🇸 Español](SUPPORT.es.md) | [🇵🇱 Polski](SUPPORT.pl.md) | [🇹🇷 Türkçe](SUPPORT.tr.md) | [🇨🇳 中文](SUPPORT.zh.md) | [🇯🇵 日本語](SUPPORT.ja.md) | [🇹🇼 繁體中文](SUPPORT.zh-TW.md)
+[🇬🇧 English](docs/SUPPORT.md) | [🇷🇺 Русский](SUPPORT.ru.md) | [🇺🇦 Українська](SUPPORT.uk.md) | [🇰🇿 Қазақша](SUPPORT.kk.md) | **[🇩🇪 Deutsch](SUPPORT.de.md)** | [🇫🇷 Français](SUPPORT.fr.md) | [🇪🇸 Español](SUPPORT.es.md) | [🇯🇵 日本語](SUPPORT.ja.md) | [🇵🇱 Polski](SUPPORT.pl.md) | [🇹🇷 Türkçe](SUPPORT.tr.md) | [🇨🇳 中文](SUPPORT.zh.md) | [🇹🇼 繁體中文](SUPPORT.zh-TW.md)
 
 ## 📮 So erhältst du Hilfe
 

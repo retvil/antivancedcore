@@ -4,7 +4,7 @@
 
 **Anti\<Brand\>Vanced ailesinin tek güvenilir kaynağı** — tek paylaşılan çekirdek (`antivancedcore/`) ve `brands/` altında her markaya ait ince bir sarmalayıcı. Satıcının (vendor) tarayıcı/arama ele geçirme vektörlerini kaldırır ve varsayılan arama motorunu Windows kurumsal politikalarıyla sert şekilde kilitleyerek sabitler.
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇵🇱 Polski](README.pl.md) | **[🇹🇷 Türkçe](README.tr.md)** | [🇨🇳 中文](README.zh.md) | [🇯🇵 日本語](README.ja.md) | [🇹🇼 繁體中文](README.zh-TW.md)
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | **[🇹🇷 Türkçe](README.tr.md)** | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Ne yapıyor
 

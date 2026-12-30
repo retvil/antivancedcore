@@ -4,7 +4,7 @@
 
 **Anti\<Brand\>Vanced シリーズの単一の真実ソース** — 共有コア (`antivancedcore/`) と各ブランド用の薄いラッパー `brands/`。ベンダーのブラウザ/検索ハイジャックベクターを削除し、Windows エンタープライズポリシーでデフォルトの検索エンジンをハードロックします。
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | **[🇯🇵 日本語](README.ja.md)** | [🇹🇼 繁體中文](README.zh-TW.md)
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | **[🇯🇵 日本語](README.ja.md)** | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ できること
 

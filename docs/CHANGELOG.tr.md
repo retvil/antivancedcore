@@ -1,6 +1,6 @@
 # 📋 Sürüm geçmişi
 
-[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | **[🇹🇷 Türkçe](CHANGELOG.tr.md)** | [🇨🇳 中文](CHANGELOG.zh.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | **[🇹🇷 Türkçe](CHANGELOG.tr.md)** | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] - 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **Watchdog** — satıcının güncelleyicisinin kazanamaması için arama motoru politikasını her gün yeniden uygulayan opsiyonel günlük görev.
 - 📄 **Rapor dışa aktarma** — tam tarama/kaldırma kaydı, denetim veya destek için dosyaya dışa aktarılır.
 
+- 🌍 **i18n** — GUI 12 dilde yerelleştirildi, anahtar bütünlüğü testlerle doğrulanır.
 ## [0.9.0] - 2026-11-20
 
 - 🔧 Donurulmuş-EXE düzeltmeleri: her PyInstaller derlemesinin bağımsız çalışması için marka algılama modülü çözümleme ve nitel çekirdek importları.

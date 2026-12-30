@@ -4,7 +4,7 @@
 
 **单一真理来源，用于 Anti\<Brand\>Vanced 系列** — 一个共享的核心 (`antivancedcore/`) 加上每个品牌薄薄的包装器在 `brands/`。移除供应商的浏览器/搜索劫持向量并通过 Windows 企业策略硬锁定默认搜索引擎。
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | **[🇨🇳 中文](README.zh.md)** | [🇯🇵 日本語](README.ja.md) | [🇹🇼 繁體中文](README.zh-TW.md)
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | **[🇨🇳 中文](README.zh.md)** | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ 它做了什么
 

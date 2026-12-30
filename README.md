@@ -4,7 +4,7 @@
 
 **Single source of truth for the Anti\<Brand\>Vanced family** — one shared core (`antivancedcore/`) plus one thin per-brand wrapper under `brands/`. Removes a vendor's browser/search hijack vectors and hard-locks the default search engine via Windows enterprise policies.
 
-**[🇬🇧 English](README.md)** | [🇷🇺 Русский](docs/README.ru.md) | [🇺🇦 Українська](docs/README.uk.md) | [🇰🇿 Қазақша](docs/README.kk.md) | [🇩🇪 Deutsch](docs/README.de.md) | [🇫🇷 Français](docs/README.fr.md) | [🇪🇸 Español](docs/README.es.md) | [🇵🇱 Polski](docs/README.pl.md) | [🇹🇷 Türkçe](docs/README.tr.md) | [🇨🇳 中文](docs/README.zh.md) | [🇯🇵 日本語](docs/README.ja.md) | [🇹🇼 繁體中文](docs/README.zh-TW.md)
+**[🇬🇧 English](README.md)** | [🇷🇺 Русский](docs/README.ru.md) | [🇺🇦 Українська](docs/README.uk.md) | [🇰🇿 Қазақша](docs/README.kk.md) | [🇩🇪 Deutsch](docs/README.de.md) | [🇫🇷 Français](docs/README.fr.md) | [🇪🇸 Español](docs/README.es.md) | [🇯🇵 日本語](docs/README.ja.md) | [🇵🇱 Polski](docs/README.pl.md) | [🇹🇷 Türkçe](docs/README.tr.md) | [🇨🇳 中文](docs/README.zh.md) | [🇹🇼 繁體中文](docs/README.zh-TW.md)
 
 ## ✨ What it does
 
@@ -77,7 +77,7 @@ python build_all.py baidu qq        # selected brands only
 python build_all.py --extended       # EXTENDED edition entry points
 python build_all.py --multi         # unified multi-brand EXE
 python verify_build.py --skip-gui   # smoke-test every EXE in dist/
-python -m pytest tests/ -q          # 16 tests: i18n parity + brand wiring
+python -m pytest tests/ -q          # 20 tests: i18n docs parity + brand wiring
 ```
 
 ## 📊 Changelog · 🤝 Support

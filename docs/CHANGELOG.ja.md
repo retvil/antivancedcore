@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | **[🇯🇵 日本語](CHANGELOG.ja.md)** | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | **[🇯🇵 日本語](CHANGELOG.ja.md)** | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] - 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **見守り** — 可選の毎日のタスク再適用搜索ポリシー、这样供应商の更新就不能无声获胜。
 - 📄 **レポート導出** — 完全なスキャン/削除レポート導出为文件用于审计またはサポート。
 
+- 🌍 **i18n** — GUI は 12言語に対応、キーの完全性をテストで検証。
 ## [0.9.0] - 2026-11-20
 
 - 🔧 固态 EXE 修復: ブランド検出モジュール解析と合格核心导入, 使える各 PyInstaller 建独立运行。

@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](docs/CHANGELOG.ru.md) | [🇺🇦 Українська](docs/CHANGELOG.uk.md) | **[🇰🇿 Қазақша](docs/CHANGELOG.kk.md)** | [🇩🇪 Deutsch](docs/CHANGELOG.de.md) | [🇫🇷 Français](docs/CHANGELOG.fr.md) | [🇪🇸 Español](docs/CHANGELOG.es.md) | [🇵🇱 Polski](docs/CHANGELOG.pl.md) | [🇹🇷 Türkçe](docs/CHANGELOG.tr.md) | [🇨🇳 中文](docs/CHANGELOG.zh.md) | [🇯🇵 日本語](docs/CHANGELOG.ja.md) | [🇹🇼 繁體中文](docs/CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | [🇺🇦 Українська](CHANGELOG.uk.md) | **[🇰🇿 Қазақша](CHANGELOG.kk.md)** | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] — 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **Watchdog** — таңдамалы күнделікті тапсырма іздеу жүйесі саясатын қайта қолданады, саттың жаңартушысы жеңбес үшін.
 - 📄 **Есеп експорты** — толық скандалау/жою есебі аудит немесе қолдау үшін файлға экспортталады.
 
+- 🌍 **i18n** — GUI 12 тілде локалданды, кілт толықтылығы тесттермен тексеріледі.
 ## [0.9.0] — 2026-11-20
 
 - 🔧 Қатып қалған EXE-ге түзетулер: бренд анықтау модулін шешу және ядро импортының толық аты, әр PyInstaller құрастыру бөлек жұмыс істесін.

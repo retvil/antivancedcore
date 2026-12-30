@@ -1,6 +1,6 @@
 # ℹ️ Acerca de AntiVancedCore
 
-[🇬🇧 English](docs/ABOUT.md) | [🇷🇺 Русский](ABOUT.ru.md) | [🇺🇦 Українська](ABOUT.uk.md) | [🇰🇿 Қазақша](ABOUT.kk.md) | [🇩🇪 Deutsch](ABOUT.de.md) | [🇫🇷 Français](ABOUT.fr.md) | **[🇪🇸 Español](ABOUT.es.md)** | [🇵🇱 Polski](ABOUT.pl.md) | [🇹🇷 Türkçe](ABOUT.tr.md) | [🇨🇳 中文](ABOUT.zh.md) | [🇯🇵 日本語](ABOUT.ja.md) | [🇹🇼 繁體中文](ABOUT.zh-TW.md)
+[🇬🇧 English](docs/ABOUT.md) | [🇷🇺 Русский](ABOUT.ru.md) | [🇺🇦 Українська](ABOUT.uk.md) | [🇰🇿 Қазақша](ABOUT.kk.md) | [🇩🇪 Deutsch](ABOUT.de.md) | [🇫🇷 Français](ABOUT.fr.md) | **[🇪🇸 Español](ABOUT.es.md)** | [🇯🇵 日本語](ABOUT.ja.md) | [🇵🇱 Polski](ABOUT.pl.md) | [🇹🇷 Türkçe](ABOUT.tr.md) | [🇨🇳 中文](ABOUT.zh.md) | [🇹🇼 繁體中文](ABOUT.zh-TW.md)
 
 ## Qué significa «Vanced» en este contexto
 

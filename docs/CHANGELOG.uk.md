@@ -1,6 +1,6 @@
 # 📋 Changelog
 
-[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | **[🇺🇦 Українська](CHANGELOG.uk.md)** | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
+[🇬🇧 English](CHANGELOG.md) | [🇷🇺 Русский](CHANGELOG.ru.md) | **[🇺🇦 Українська](CHANGELOG.uk.md)** | [🇰🇿 Қазақша](CHANGELOG.kk.md) | [🇩🇪 Deutsch](CHANGELOG.de.md) | [🇫🇷 Français](CHANGELOG.fr.md) | [🇪🇸 Español](CHANGELOG.es.md) | [🇯🇵 日本語](CHANGELOG.ja.md) | [🇵🇱 Polski](CHANGELOG.pl.md) | [🇹🇷 Türkçe](CHANGELOG.tr.md) | [🇨🇳 中文](CHANGELOG.zh.md) | [🇹🇼 繁體中文](CHANGELOG.zh-TW.md)
 
 ## 🚀 [1.4.0] — 2026-12-30
 
@@ -42,6 +42,7 @@
 - 👁️ **Watchdog** — необов'язкове щоденне завдання повторно застосовує політику пошуку, щоб оновлювач постачальника не перемагав.
 - 📄 **Експорт звіту** — повний звіт сканування/видалення експортується до файлу для аудиту чи підтримки.
 
+- 🌍 **i18n** — GUI локалізовано на 12 мов, повнота ключів перевіряється тестами.
 ## [0.9.0] — 2026-11-20
 
 - 🔧 Виправлення заморожених EXE: визначення брендових модулів виявлення та кваліфіковані імporti ядра, щоб кожна збірка PyInstaller працювала автономно.

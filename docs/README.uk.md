@@ -4,7 +4,7 @@
 
 **Єдине джерело правди для сім'ї Anti\<Brand\>Vanced** — одне спільне ядро (`antivancedcore/`) плюс тонка обгортка для кожного бренду в `brands/`. Видаляє вектори захоплення браузера та пошуку від постачальника та жорстко фіксує пошуковий застосунок за замовчуванням через корпоративні політики Windows.
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | **[🇺🇦 Українська](README.uk.md)** | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇯🇵 日本語](README.ja.md) | [🇹🇼 繁體中文](README.zh-TW.md)
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | **[🇺🇦 Українська](README.uk.md)** | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇹🇼 繁體中文](README.zh-TW.md)
 
 ## ✨ Що робить
 

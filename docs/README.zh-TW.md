@@ -4,7 +4,7 @@
 
 **Anti\<Brand\>Vanced 系列的單一真實來源** — 共享核心 (`antivancedcore/`) 再加上 `brands/` 下每個品牌薄薄的包裝層。移除供應商的瀏覽器／搜尋劫持向量，並透過 Windows 企業策略硬式鎖定預設搜尋引擎。
 
-[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | [🇯🇵 日本語](README.ja.md) | **[🇹🇼 繁體中文](README.zh-TW.md)**
+[🇬🇧 English](README.md) | [🇷🇺 Русский](README.ru.md) | [🇺🇦 Українська](README.uk.md) | [🇰🇿 Қазақша](README.kk.md) | [🇩🇪 Deutsch](README.de.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md) | [🇯🇵 日本語](README.ja.md) | [🇵🇱 Polski](README.pl.md) | [🇹🇷 Türkçe](README.tr.md) | [🇨🇳 中文](README.zh.md) | **[🇹🇼 繁體中文](README.zh-TW.md)**
 
 ## ✨ 它做了什麼
 
