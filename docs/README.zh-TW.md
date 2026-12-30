@@ -14,7 +14,7 @@
 - 👁️ **可選守護** — 每日排程任務重新套用策略；供應商的夜間更新無法在軍備競賽中勝出
 - 📄 **報告與排除** — 導出完整審計報告；任何未勾選的內容將變成持久排除項，未來掃描時自動取消勾選
 
-## 📖 如何使用
+## 🚀 如何使用
 
 預編譯二進制檔: [releases](https://github.com/retvil/antivancedcore/releases)。
 
@@ -66,30 +66,30 @@ python brands/baidu/main.py --help
 - 🔐 **僅策略需要管理員權限** — 掃描無需管理員；登錄機碼／策略操作需要管理員
 - 🏠 **全部本地** — 所有狀態都駐留在 `%APPDATA%\AntiVancedCore\`（備份、排除、報告）
 
-完整哲學：[關於](ABOUT.md) · 協助 & 錯誤報告：[支援](SUPPORT.md)
+完整哲學：[關於](docs/ABOUT.md) · 協助 & 錯誤報告：[支援](docs/SUPPORT.md)
 
-## ❓ 常見問題
+## ❓ FAQ
 
-**問：執行需要管理員權限嗎？**
-答：不需要。掃描與報告匯出可是一般使用者執行。只有企業策略寫入與登錄機碼清理需要管理員。要取得完整功能，請以管理員身分執行 EXE。
+**Q: 管理員權限が必要ですか？**
+A:いいえ。スキャンとレポートのエクスポートは通常のユーザーでも実行できます。レジストリ/ポリシーの操作は管理者権限が必要です。完全な機能を使用するには、EXEを管理者として実行してください。
 
-**問：供應商下次更新會把劫持帶回來嗎？**
-答：沒開 Watchdog 會 — 供應商的更新可能重新註冊它的向量。啟用 **Watchdog**（維護一節）可讓搜尋策略每日重新套用；它就是為此而設。
+**Q: ベンダーの次の更新でハイジャックが戻ってきますか？**
+A:いいえ、ウォッチドッグ（メンテナンスセクション）を有効にすると、 daily にポリシーが再適用されます; それがその目的です。
 
-**問：萬一出錯，系統有被保護嗎？**
-答：有 — 每次移除會話都先做備份。**還原備份** 會重新匯入最後一次會話的登錄機碼、工作與檔案。手動還原步驟請見 [支援](SUPPORT.md)。
+**Q: システムがうまくいかない場合、私のシステムは保護されていますか？**
+A:はい — すべての削除セッションは最初にバックアップを取ります。バックアップを復元すると、最後のセッションのレジストリキー、スケジュールされたタスク、およびファイルが再インポートされます。手動復元パスについては[サポート]を参照してください。
 
-**問：應用會對外連線嗎？**
-答：不會。沒有遙測、沒有自動更新。唯一的網路請求是可選的「有新版本可用」檢查，可忽略或關閉。
+**Q: これをホームに電話しますか？**
+Aいいえ。テレメトリと自動更新はありません。唯一のネットワークリクエストは、無視または無効化できるオプションの「新しいバージョンが利用可能」チェックです。
 
-**問：可以加第 11 個品牌嗎？**
-答：可以。在 `brands/<name>/` 新增含 `BrandConfig` 與 `<name>_detect.py` 引擎，並註冊到 `load_all_brands()`、`pyproject.toml` 與建置腳本 — 核心不需改動。
+**Q: 11番目のブランドを追加できますか？**
+Aはい。`brands/<name>/` ディレクトリに BrandConfig と `<name>_detect.py` エンジンを追加し、`load_all_brands()`、`pyproject.toml` およびビルドスクリプトで登録します — コアは変更されていません。
 
-## 📥 安裝
+## 📥 インストール
 
-**預先編譯 EXE（建議）：** 從 [releases](https://github.com/retvil/antivancedcore/releases) 下載 — `antivancedcore.exe`（全 10 品牌）或各品牌的 `baidu-vanced.exe` 等。
+**預先ビルドされた EXE (推奨):** [releases](https://github.com/retvil/antivancedcore/releases) からダウンロード — `antivancedcore.exe` (すべての 10 ブランド) または 1 つのブランド用の `baidu-vanced.exe`, 等。
 
-**從原始碼（開發者 / Intune）：**
+**からソース (開発者 / Intune):**
 
 ```bash
 git clone https://github.com/retvil/antivancedcore
@@ -101,30 +101,30 @@ python build_all.py --multi      # -> dist/antivancedcore.exe
 ## 💻 從原始碼建置
 
 ```bash
-python build_all.py --clean         # 所有 10 個品牌 -> dist/<brand>-vanced.exe
-python build_all.py baidu qq        # 只選定的品牌
-python build_all.py --extended      # EXTENDED 版本入口
-python build_all.py --multi         # 統一多品牌 EXE
-python verify_build.py --skip-gui   # 對 dist/ 中每個 EXE 進行冒煙測試
-python -m pytest tests/ -q          # 22 個測試：i18n 對齊 + 品牌配接
+python build_all.py --clean         # all 10 brands -> dist/<brand>-vanced.exe
+python build_all.py baidu qq        # selected brands only
+python build_all.py --extended      # EXTENDED edition entry points
+python build_all.py --multi         # unified multi-brand EXE
+python verify_build.py --skip-gui   # smoke-test every EXE in dist/
+python -m pytest tests/ -q          # 22 tests: i18n docs parity + brand wiring
 ```
 
 ## 🤝 貢獻
 
-- Bug 與功能請求請透過 [GitHub Issues](https://github.com/retvil/antivancedcore/issues) 回報
-- 翻譯請貢獻到 `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` 以及 `antivancedcore/translations.py`
-- 歡迎建議新品牌（`BrandConfig` + 偵測引擎）或新的掃描向量
+- バグ / 機能リクエストは [GitHub Issues](https://github.com/retvil/antivancedcore/issues) より報告してください
+- `docs/README.<lang>.md`、`docs/CHANGELOG.<lang>.md`、`docs/ABOUT.<lang>.md`、`docs/SUPPORT.<lang>.md` および `antivancedcore/translations.py` への翻訳に貢献してください
+- 新しいブランド（`BrandConfig` + 検出エンジン）または新しいスキャンベクターを提案してください
 
-## 👤 作者 & 支援
+## 👤 Author & support
 
 **Alex "Nod33Eset" Myasoedov** — [GitHub](https://github.com/retvil) — [sdinc.dev](https://sdinc.dev)
 
-**支援 & 錯誤報告：** [支援指南](SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
+**サポート & バグ報告:** [SUPPORT.md](docs/SUPPORT.md) · [GitHub Issues](https://github.com/retvil/antivancedcore/issues)
 
-## 📊 更新日誌
+## 📊 チェンジログ
 
-[更新日誌](../CHANGELOG.md) — 每個版本，全部 12 種語言。
+[Changelog](../CHANGELOG.md) — すべてのリリース、全 12 言語。
 
 ## 📝 授權
 
-MIT — 見 [LICENSE](LICENSE)。
+MIT — [LICENSE](LICENSE) を参照。
