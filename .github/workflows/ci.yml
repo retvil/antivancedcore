@@ -12,4 +12,6 @@ jobs:
       - run: pip install -e ".[dev]"
       # Fail if any per-brand entry point drifted from the generator template.
       - run: python tools/gen_brand_entries.py --check
+      # Fail if any uniform detect engine drifted from the P2-2 template+data.
+      - run: python tools/gen_detect_engines.py --check
       - run: pytest tests/ -q
