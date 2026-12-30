@@ -178,3 +178,17 @@
 - Also confirmed during the review: the PowerShell pattern interpolated into
   Get-AppxPackage is cfg.appx_match_pattern, which BrandConfig.__post_init__
   pre-validates by compiling it (REV-011, P2) - so no injection gap.
+
+## 2026-12-30: REV-106 — backup install-path before rmtree (reversibility)
+- Deep audit of every destructive op in the reference engine (registry
+  deletes, schtasks, rmtree/unlink) confirmed each pairs with a prior
+  backup call (export_key / copy_file / export_dir / save_task_xml) - EXCEPT
+  one: the 'Install path:' branch of _remove_one did shutil.rmtree with no
+  backup, the single destructive op that broke the 'every destructive op is
+  reversible' guarantee.
+- Fix: added backup.export_dir(target) before the rmtree in all 9 uniform
+  brands (line-parity preserved, all 1768 lines), then rebuilt
+  tools/detect_engine_data.py via gen_detect_engines.py --rebuild-data
+  (0/153/153... substitutions, byte-verified). gen --check passes; no
+  cross-brand contamination (qq still shows QQDisk, not BaiduDisk).
+- Full suite: 48 green.
