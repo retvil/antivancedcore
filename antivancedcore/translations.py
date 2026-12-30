@@ -15,10 +15,10 @@ LANG_DISPLAY_NAMES: dict[str, str] = {
 "de":  "Deutsch",
 "fr":  "Français",
 "es":  "Español",
+"ja":  "日本語",
 "pl":  "Polski",
 "tr":  "Türkçe",
 "zh":  "中文",
-"ja":  "日本語",
 "zh-TW":  "繁體中文",
 }
 
