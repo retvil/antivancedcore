@@ -38,3 +38,9 @@
 - tools/fix_docs_switchers.py re-run (ORDER now matches the reference, ja before pl) -> switcher rows canonical in all 44 docs.
 - Full suite: 20 passed (no regressions). Committed 743fcba.
 - Local tag v1.4.0 still at 8aa8f8d, NOT pushed - awaiting explicit push instruction.
+
+## 2026-12-30: P2 + P3 completed (full super-skill plan)
+- P2 (668cf5d): 9 byte-identical helpers (registry-enum x4, ps_run, decode_schtasks, lz4, reg_delete_tree, HIVES) extracted from 10 detect engines into antivancedcore/detect_common.py; engines re-import under old private names (call sites untouched). tools/extract_detect_common.py (idempotent). BrandConfig.__post_init__ now compiles appx_match_pattern (REV-011) - 13 files, -1381 lines.
+- P3 (302e972): 22 dead .spec + 3 orphaned docs/ui_*.png removed; backslashed PowerShell literals rawified in all 10 engines (tools/rawify_detect_strings.py, REV-020). -818 lines.
+- P0+P1 earlier (73e290e): remove_selected(selected, cfg) fix, idempotent start_session, watchdog dev path.
+- Full suite: 22 passed, 0 regressions; all engines import clean under -W error::DeprecationWarning.
