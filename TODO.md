@@ -6,9 +6,9 @@ Architecture: canonical English README.md + CHANGELOG.md at root; 11 local copie
 - [x] 2. README.md rewrite: badges (release/license/CI/python/windows), language switcher (12 langs), What it does / How to use / Brands / Safety model / Support / Changelog sections
 - [x] 3. docs/ABOUT.md (EN): what AntiVancedCore is, why 10 brands in one repo, 10-forks->monorepo history, safety philosophy (local-only, no telemetry, admin rights only for policies, backup before delete)
 - [x] 4. docs/SUPPORT.md (EN): support channels, bug-report template (GUI report + log), "did I break my system?" (restore backup), FAQ
-- [ ] 5. Localized README copies: docs/README.ru|uk|kk|de|fr|es|pl|tr|zh|ja|zh-TW.md (11 files)
-- [ ] 6. Localized CHANGELOG copies: docs/CHANGELOG.ru|uk|kk|de|fr|es|pl|tr|zh|ja|zh-TW.md (11 files)
-- [ ] 7. Localized ABOUT + SUPPORT copies: docs/ABOUT.<lang>.md, docs/SUPPORT.<lang>.md (22 files)
-- [ ] 8. Test docs_i18n parity: every doc file has matching language set + section anchors; add to tests/ (extend test_i18n.py or new test_docs_i18n.py)
-- [ ] 9. CI step: doc link-check + parity test on push/PR (.github/workflows/ci.yml)
-- [ ] 10. Update .gitignore if needed; commit docs work
+- [x] 5. Localized README copies: docs/README.ru|uk|kk|de|fr|es|pl|tr|zh|ja|zh-TW.md (11 files)
+- [x] 6. Localized CHANGELOG copies: docs/CHANGELOG.ru|uk|kk|de|fr|es|pl|tr|zh|ja|zh-TW.md (11 files)
+- [x] 7. Localized ABOUT + SUPPORT copies: docs/ABOUT.<lang>.md, docs/SUPPORT.<lang>.md (22 files)
+- [x] 8. Test docs_i18n parity: every doc file has matching language set + section anchors; add to tests/ (extend test_i18n.py or new test_docs_i18n.py)
+- [x] 9. CI step: doc link-check + parity test on push/PR (.github/workflows/ci.yml)
+- [x] 10. Update .gitignore if needed; commit docs work

@@ -16,3 +16,11 @@
 
 - 2026-12-30: TODO.md + PROGRESS.md created. 10 doc i18n tasks defined from find-github-oss model. GUI i18n already at 12 langs (commit a645e0f).
 ## 2026-12-30: items 1-4 done - CHANGELOG.md, README.md, docs/ABOUT.md, docs/SUPPORT.md (EN) committed: fce400b, 7d98e69
+
+## 2026-12-30: items 5-10 done
+- 44 localized doc files created (README/CHANGELOG/ABOUT/SUPPORT x 11 langs) by 4 parallel subagents + gap-fill follow-ups.
+- tools/fix_docs_switchers.py: one-shot repair of the 12-language switcher rows (EN flag codepoint drift + missing tr link in the ja batch); idempotent, keeps own-language bold.
+- tests/test_docs_i18n.py: 4 tests - EN sources exist, localised copies complete, switcher rows present (12 links, own bold, no foreign bold), no stray language codes.
+- CI already runs pytest tests/ on push/PR, so the parity test is wired in (item 9 needs no change).
+- .gitignore unchanged (pycache/build/dist already covered); transient docs/_keys.json + .scratch/ removed.
+- Full suite: 20 passed (was 16, +4 new docs tests). Committed 181d080.
