@@ -4,7 +4,7 @@
 
 ## 📮 How to get help
 
-There is no paid support channel. The maintainer answers issue reports in this repository:
+paid サポート チャンネルはありません。メンテナーはこのリポジトリの issue 報告に回答します：
 
 - **Open an issue** on [github.com/retvil/antivancedcore](https://github.com/retvil/antivancedcore/issues) — use the template below.
 - **Attach the GUI report** — the "Export report" button produces a complete record of the scan/removal. Include it for any bug report.

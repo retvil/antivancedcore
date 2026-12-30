@@ -4,12 +4,12 @@
 
 ## What is "Vanced" in this context
 
-"Vanced" here means *un-vancing* a vendor's defaults back to your choice. Ten Asian-market software vendors (Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group) install or upgrade their browsers, search toolbars, and "search redirect" components that:
+"Vanced" 这里意味着*扭转供应商默认值*。十家亚洲市场软件供应商（Baidu, Sogou, 2345, UCWeb, Naver, Kakao, QQ, WeChat, Tencent Video, Mail.ru/VK Group）安装或升级他们的浏览器、搜索工具栏和「搜索重定向」组件，包括：
 
-- rewrite your **default search engine** to their own,
-- register **browser-default and Start-menu hijack vectors**,
-- install **scheduled tasks & services** that re-apply the hijack after reboots,
-- leave **consent markers & local data dirs** that keep the hijack alive across updates.
+- 將你的**默认搜索引擎**更換為自己的，
+- 注冊**浏览器默认和开始菜单劫持向量**，
+- 安裝**计划任务和服务**，重新在重启后应用劫持，
+- 留下**同意标记和本地数据目录**，保持劫持在更新中存活。
 
 AntiVancedCore finds all of that, removes it cleanly, and **hard-locks** the default search engine with a Windows enterprise policy so the vendor's next update can't silently win it back.
 
