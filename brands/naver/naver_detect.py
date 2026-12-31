@@ -921,15 +921,29 @@ def scan_keyboard_layouts() -> list[str]:
 _BRAND_PREFIX = "naver"
 
 
+_NEEDS_CFG_CACHE: dict[str, bool] = {}
+
+
 def _step_needs_cfg(fn) -> bool:
-    """True when a scan step expects a BrandConfig argument."""
+    """True when a scan step expects a BrandConfig argument.
+
+    The result is cached per function name: inspect.signature is only
+    evaluated once, not on every scan_all step (30 steps x 10 brands =
+    300 redundant reflections otherwise).
+    """
     import inspect
 
+    key = getattr(fn, "__name__", None) or repr(fn)
+    if key in _NEEDS_CFG_CACHE:
+        return _NEEDS_CFG_CACHE[key]
     try:
         params = inspect.signature(fn).parameters
     except (TypeError, ValueError):
-        return False
-    return "cfg" in params
+        result = False
+    else:
+        result = "cfg" in params
+    _NEEDS_CFG_CACHE[key] = result
+    return result
 
 
 def scan_all(profile: str | None = None, cfg=None) -> list[str]:
