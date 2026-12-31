@@ -67,6 +67,13 @@ def install(cfg: BrandConfig, engine_name: str) -> str:
 
 
 def remove(cfg: BrandConfig) -> None:
+    # Back up the task definition before deleting it so restore() can
+    # re-register it (the detect engines' remove_scheduled_tasks does the
+    # same). No-op when no session is open; open one here so the backup
+    # actually lands somewhere.
+    from antivancedcore import backup
+    backup.start_session(cfg)
+    backup.save_task_xml(cfg.task_name)
     try:
         subprocess.run(
             ["schtasks", "/delete", "/tn", cfg.task_name, "/f"],

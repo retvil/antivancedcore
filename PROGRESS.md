@@ -212,3 +212,33 @@
   copy_file writes the manifest, export_dir writes per-file entries,
   restore() actually brings a deleted file back, and .reg imports still work.
 - Full suite: 48 -> 52 green.
+
+## 2026-12-31: REV-109 — watchdog task removal is now reversible
+- 3rd-pass deep review of watchdog.py found: remove() ran schtasks /delete
+  with NO backup, unlike the detect engines' remove_scheduled_tasks which
+  calls backup.save_task_xml(task_name) first. A watchdog task removed via
+  the CLI/GUI was not restorable via restore().
+- Fix: watchdog.remove() now calls backup.start_session(cfg) +
+  backup.save_task_xml(cfg.task_name) before the delete. The backup call is
+  no-op-safe when no session is open (REV-108), but opening a session here
+  guarantees the task XML lands in a restorable folder. The state file
+  (watchdog.json) is still unlinked after the delete (it's the install
+  marker, not the task definition - the XML is what restore re-registers).
+- 2 new tests (tests/test_watchdog_backup.py): the task XML lands in the
+  session folder + a safe no-raise path when the task is not installed.
+- Full suite: 55 -> 57 green.
+
+## 2026-12-31: 3rd-pass SKILLS verdict (no install)
+- Re-ran npx skills find for "python code review refactoring" and
+  "windows registry automation". Top hits: jssblck/agents@code-craft
+  (1.8K, generic Python style) and nomadamas/k-skill@iros-registry-
+  automation (14.2K, keyword partial-match - not a real Windows-registry
+  tool). Neither adds product-level value: the repo already encodes its own
+  conventions (P2-2 template, detect_common, check_finding_coverage in CI,
+  57-test suite) and the registry automation is product-specific (per-
+  brand BrandConfig + winreg + reg/schtasks subprocess + backup/restore)
+  with no OSS analog.
+- Conclusion: no new skill installation; the existing MCP set
+  (find-github-oss / reverse-engineer-anything / anti-vanced-suite /
+  codegraph / ai-memory) is sufficient. Reconfirms PROJECT_OVERVIEW §3
+  ("ready-made hijack-cleanup + policy-lock libraries: absent").
