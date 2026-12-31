@@ -242,3 +242,24 @@
   (find-github-oss / reverse-engineer-anything / anti-vanced-suite /
   codegraph / ai-memory) is sufficient. Reconfirms PROJECT_OVERVIEW §3
   ("ready-made hijack-cleanup + policy-lock libraries: absent").
+
+
+## 2026-12-31: REV-111 - firewall + Defender share one PowerShell process per scan
+- The two in-engine PowerShell vectors (firewall rules + Defender exclusions)
+  previously each fired their own powershell -NoProfile startup (~367ms each
+  on this box). Now both run as sections of a single batched call.
+- Added detect_common.ps_run_many(sections): runs N PowerShell snippets in one
+  process, tagging each section's stdout lines so they split back out
+  unambiguously. Measured: 3 batched = 329ms vs 846ms for 3 separate calls
+  (saves 2 of 3 startups).
+- Wired into all 9 uniform brands in lock-step (line parity 1782 -> 1811):
+  a scan-scoped _FW_DFD_CACHE + _combined_fw_df() runs the two scripts via one
+  ps_run_many call; scan_all resets the cache at the top of every scan so
+  findings stay fresh per scan while the two steps share the single process.
+- tools/detect_engine_data.py rebuilt via --rebuild-data (byte-verified);
+  --check passes.
+- 3 new tests (tests/test_ps_batch_wiring.py): both steps share one combined
+  call within a scan, the cache resets between scans, and a direct
+  scan_firewall_rules call populates the cache reused by a subsequent
+  scan_defender_exclusions.
+- Full suite: 61 -> 64 passed, 0 warnings.
