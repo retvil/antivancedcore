@@ -93,6 +93,58 @@ def reg_delete_tree(hive: int, path: str) -> None:
         raise OSError(f"{path}: {exc}") from exc
 
 
+def ps_run_many(sections: list[tuple[str, str]]) -> list[str]:
+    """Run several PowerShell snippets in ONE process; return outputs in order.
+
+    ``sections`` is a list of ``(tag, script)`` pairs. Each script's stdout
+    is captured and returned positionally, so the caller knows which output
+    belongs to which tag. All snippets share a single ``powershell
+    -NoProfile`` startup, saving the ~367ms process-launch cost on each
+    subsequent snippet versus calling :func:`ps_run` per snippet.
+
+    The combined command tags each snippet's output lines with its tag so the
+    sections can be split back out even when a snippet emits nothing. A
+    snippet that fails or emits no output yields an empty string for that
+    slot (best-effort, mirroring :func:`ps_run`).
+
+    >>> fw, dfd = ps_run_many([("fw", "<firewall ps>"), ("dfd", "<defender ps>")])
+    """
+    if not sections:
+        return []
+    # Build one combined command. Each snippet's output is prefixed with
+    # "<tag>|" so the sections stay distinguishable in the shared stdout.
+    # We emit a sentinel line between sections so an empty section still
+    # produces a detectable boundary.
+    parts: list[str] = ["[Console]::OutputEncoding=[Text.Encoding]::UTF8;"]
+    for tag, script in sections:
+        # Run the snippet, capture its lines, and re-emit each prefixed with
+        # the tag. An empty snippet emits only the boundary sentinel.
+        parts.append(
+            f"$out_{tag} = @("
+            + script.strip()
+            + ");"
+            f" $out_{tag} | ForEach-Object {{ '{tag}|' + $_ }};"
+            f" '{tag}|__END__'"
+        )
+    combined = "; ".join(parts)
+    try:
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-Command", combined],
+            capture_output=True,
+            timeout=180,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return ["" for _ in sections]
+    text = proc.stdout.decode("utf-8", errors="replace")
+    # Split stdout back into per-tag buckets.
+    buckets: dict[str, list[str]] = {tag: [] for tag, _ in sections}
+    for line in text.splitlines():
+        tag, sep, rest = line.partition("|")
+        if sep and tag in buckets and rest != "__END__":
+            buckets[tag].append(rest)
+    return ["\n".join(buckets[tag]) for tag, _ in sections]
+
+
 def ps_run(script: str) -> str:
     """Run a PowerShell snippet and return its stdout decoded as UTF-8."""
     try:
@@ -163,6 +215,7 @@ __all__ = [
     "reg_enum_value_names",
     "reg_delete_tree",
     "ps_run",
+    "ps_run_many",
     "decode_schtasks",
     "lz4_block_decompress",
 ]

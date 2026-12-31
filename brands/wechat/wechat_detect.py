@@ -26,6 +26,7 @@ _reg_enum_subkey_names = common.reg_enum_subkey_names
 _reg_get_string = common.reg_get_string
 _reg_enum_value_names = common.reg_enum_value_names
 _ps_run = common.ps_run
+_ps_run_many = common.ps_run_many
 _decode_schtasks = common.decode_schtasks
 _lz4_block_decompress = common.lz4_block_decompress
 _reg_delete_tree = common.reg_delete_tree
@@ -645,9 +646,35 @@ _FIREWALL_SCAN_PS = (
 )
 
 
+_FW_DFD_CACHE: tuple[str, str] | None = None
+
+
+def _reset_fw_df_cache() -> None:
+    """Reset the combined firewall+defender PowerShell cache (called at the
+    start of every scan_all so each scan re-runs the scripts fresh)."""
+    global _FW_DFD_CACHE
+    _FW_DFD_CACHE = None
+
+
+def _combined_fw_df() -> tuple[str, str]:
+    """Run the firewall + Defender PowerShell scripts in ONE process and
+    return (firewall_text, defender_text). The result is cached for the
+    current scan (see _reset_fw_df_cache) so the two steps share one
+    powershell -NoProfile startup instead of paying it twice (REV-111)."""
+    global _FW_DFD_CACHE
+    if _FW_DFD_CACHE is not None:
+        return _FW_DFD_CACHE
+    fw_text, dfd_text = _ps_run_many(
+        [("fw", _FIREWALL_SCAN_PS), ("dfd", _DEFENDER_SCAN_PS)]
+    )
+    _FW_DFD_CACHE = (fw_text, dfd_text)
+    return _FW_DFD_CACHE
+
+
 def scan_firewall_rules() -> list[str]:
     """Windows Firewall rules created for WeChat components."""
-    text = _ps_run(_FIREWALL_SCAN_PS)
+    """Shares one PowerShell startup with the Defender scan (REV-111)."""
+    text, _ = _combined_fw_df()
     return [
         f"Firewall rule: {name} ({display})"
         for name, display in _parse_firewall_output(text)
@@ -888,7 +915,8 @@ _DEFENDER_SCAN_PS = (
 
 def scan_defender_exclusions() -> list[str]:
     """Windows Defender exclusions added for WeChat (consent required)."""
-    text = _ps_run(_DEFENDER_SCAN_PS)
+    """Shares one PowerShell startup with the firewall scan (REV-111)."""
+    _, text = _combined_fw_df()
     seen: set[str] = set()
     found = []
     for line in text.splitlines():
@@ -956,6 +984,7 @@ def scan_all(profile: str | None = None, cfg=None) -> list[str]:
         profile = profiles.EXTENDED
     findings: list[str] = []
     brand_prefix = _BRAND_PREFIX
+    _reset_fw_df_cache()  # fresh combined PowerShell run per scan (REV-111)
     for step in profiles.PROFILE_SCANS[profiles.validate(profile)]:
         if step == "scan_install_paths":
             findings += [f"Install path: {p}" for p in scan_install_paths()]
