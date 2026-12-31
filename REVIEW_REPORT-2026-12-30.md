@@ -16,7 +16,7 @@ main_multi.py ─┐                 brands/<b>/main.py ─┐
    backup / policies / products_detect / exclusions / watchdog / report / updater
    detect_common.py (9 shared helpers: reg-enum x4, ps_run, decode_schtasks, lz4, reg_delete_tree, HIVES)
 ```
-Состояние: **22 passed, 0 warnings** (прогнано в этой сессии).
+Состояние: **55 passed, 0 warnings** (прогнано в этой сессии; 22 → 55 за цикл P2-2/P1/P1-3/S10/P2-2b + REV-102c/104/105/106/107/108).
 
 ## Статус прошлых находок
 | # | Было | Сейчас |
@@ -41,18 +41,67 @@ main_multi.py ─┐                 brands/<b>/main.py ─┐
 **REV-103 · Logic · Подтверждено (гипотеза)**
 `updater.py:44` `is_newer` сравнивает `latest_tag` с `cfg.app_version` (1.4.0). `releases/latest` может вернуть pre-release; парсинг `_(0,0,0)` при несовпадении даёт ложный «update available». Низкая вероятность, но в GUI-лейбле — ложный позитив.
 
-**REV-104 · ~~Code Quality~~ (опровергнуто)** — `test_brand.py:66` проверяет только `hasattr(det, "remove_selected")` (наличие, не арность), поэтому новая 2-аргументная сигнатура `remove_selected(selected, cfg)` не ломает его. Арность закреплена в `test_core_wiring.py::test_remove_selected_arity` (обновлён в P0 до 2) и в `test_remove_selected_executes.py`. Синхронизировать ничего не нужно.
+**REV-104 · ~~Code Quality~~ (опровергнуто, затем перезанят для per-brand backup sessions)** — изначальная находка про `test_brand.py` арность опровергнута (см. ниже). Номер REV-104 в этом цикле заново использован для **бага перекрёстных backup-сессий в multi-brand**: `backup.start_session` был глобально идемпотентным, и второй бренд молча использовал каталог первого (фикс `67f0234`, тесты `test_backup_sessions.py`).
 
-**REV-105 · Performance · Подтверждено**
-`_remove_one` (baidu, строка 1509) — 364 строки (до remove_selected на 1873). Один giant-диспетчер по prefix'ам. Не читаемость: brand-специфичные ветки в 360-строчной функции; при добавлении вектора легко пропустить ветку. `tools/check_finding_coverage.py` парсит и ловит, но не читается человеком.
+**REV-105 (перезанят; products_detect docstring) · ИСПРАВЛЕНО `e643c7e`** — модульный docstring `products_detect.py` перечислял несуществующее поле `cfg.product_dirs_roots`; корни Program Files выводятся из `cfg.name` внутри `_product_roots()`, а не из конфига. Устаревшая строка удалена.
+
+**REV-105 (первозначение) · Performance · остаточно**
+`_remove_one` (baidu) — ~360-строчный giant-диспетчер по prefix'ам. `tools/check_finding_coverage.py` парсит и ловит пропущенные ветки (теперь в CI `53a67b6`). Читаемость — остаточная, не блокер.
+
+**REV-102c · Safety · ИСПРАВЛЕНО `08819f0`**
+Последствие P1-2 tagging: в multi-режиме selection-диалог проверял consent и
+персистил exclusion'ы по *тегированной* строке `"[Baidu] DNS: …"` — которая
+никогда не со��падает с `startswith(CFG.consent_prefixes)` и ни с каким
+хранящимся untagged-нахождением. Итог: user-data векторы (DNS, Cookies,
+Local data, Disk, Extension, Defender, Roaming) удалялись в multi-режиме
+**без** явного consent-подтверждения (обратная модель безопасности продукта),
+а "исключённые" находки появлялись снова при следующем multi-скане.
+Исправлено: `remove_plan.resolve_findings` маппит каждый тегированный/нетег
+string на (свой BrandConfig, untagged finding); диалог работает через него.
+
+**REV-106 · Reversibility · ИСПРАВЛЕНО `7bdc9cb`**
+Аудит всех разрушающих операций эталонного движка (winreg Delete*,
+schtasks, rmtree/unlink) показал: каждая парится с предшествующим
+`backup.*` **кроме одной** — ветка `"Install path: "` в `_remove_one` делала
+`shutil.rmtree` без бэкапа. Это самая тяжёлая по разрушению операция
+(каталог установки браузера) и единственная без реверса. Исправлено:
+`backup.export_dir(target)` перед rmtree во всех 9 uniform-брендах
+(line-parity сохранена), таблица `detect_engine_data.py` пересобрана через
+`gen_detect_engines.py --rebuild-data` (byte-verified).
+
+**REV-107 · Reversibility · ИСПРАВЛЕНО `a4c3bb6`**
+Аудит pairing «backup ↔ restore» показал критический разрыв:
+`backup.copy_file`/`export_dir` копировали файлы в каталог сессии `files/`,
+но **никогда не писали** `files/manifest.json`, а `restore.py` именно по
+нему восстанавливает файлы. Итог: ключи реестра и scheduled tasks
+восстанавливались, а **все файловые бэкапы** (профили браузеров, hosts,
+Firefox prefs, Cookies, Extensions, install-каталоги) при restore
+**тихо пропускались**. Исправлено: `backup._record_file` пишет манифест
+(relpath → исходный путь); `copy_file` + `export_dir` его вызывают.
+Снят и дублирующий `export_dir` (без `_record_file`), тенью легший
+сверху. Парой закрыт и `policies.remove_brand_search_policies` (reg
+delete без `export_key`).
+
+**REV-108 · Reversibility · ИСПРАВЛЕНО `f020b5a`**
+Закрыта write/overwrite сторона (REV-107 закрыл delete сторону):
+`apply_firefox` делал `open(policies.json, "w")` — **обнулял** существующий
+файл (enterprise- или прошлой сессии) без бэкапа; `apply_chromium`
+перезаписывал HKLM `DefaultSearchProvider*` без снапшота. Исправлено:
+`apply_chromium` → `backup.export_key(HKLM, policy_path)` перед записью;
+`apply_firefox` → `backup.copy_file(policies_file)` если файл существует.
+Все 4 session-функции `backup.py` теперь **no-op-safe при отсутствии
+сессии** (ранее — `RuntimeError`), принцип «best-effort, никогда не
+блокирует» теперь держится и в no-session case. GUI `apply_search_policy`
+и CLI apply-путь вызывают `backup.start_session(cfg)` перед apply, чтобы
+бэкап падал в per-brand каталог (в связке с REV-104).
 
 ## Приоритетный план (если получать разрешение)
 | # | Действие | Риск | Усилие |
 |---|---|---|---|
-| P2-2 | Извлечь brand-специфичные scan/remove тела в шаблон + генератор (по образцу `gen_brand_entries.py`); оставив только константы в `brand_config.py` | Высокий (10 файлов) | 1–2 дня |
-| P1 | Закрывать multi-brand гонки (REV-102): тест на переключение бренда, либо раздельные окна | Средний | 0.5 дня |
-| P1 | REV-104: синхронизировать `test_brand.py` c новой сигнатурой `remove_selected(selected, cfg)` | Низкий | 10 мин |
-| P2 | REV-103: игнорировать pre-release в updater (`draft`/`prerelease` флаг) | Низкий | 15 мин |
+| P2-2 (**ЗАКРЫТО `7baf44d`**) | Генератор 9 uniform-движков (baidu-шаблон + auto-derived `detect_engine_data.py`), `--check` в CI, byte-identity gate. mailru — outlier (P2-2b `c110b51`) | — | — |
+| P1 (**ЗАКРЫТО `f79c2bc` + `e83bdb9`**) | multi-brand removal routing (`remove_plan.plan_removal`) + updater pre-release guard + GUI-гонки (`busy` флаг, P1-3). Multi-mode consent/exclusion — отдельный REV-102c `08819f0` | — | — |
+| ~~P1~~ REV-104 (первозначение, опровергнуто) | — | — | — |
+| P2 (**ЗАКРЫТО `f79c2bc`**) | `updater.fetch_latest_version` обходит `/releases`, пропуская `prerelease`/`draft`, fallback на `/releases/latest` | — | — |
 
 ## Вывод
-Критический блокер (REV-001) закрыт; suite 22/0-warning. Продукт функционально завершён. Остаток — **качество/поддерживаемость**: дублирование ×10 brand-логики (REV-101/105), некрытые multi-brand гонки (REV-102), мелочи updater (REV-103). Никаких новых Critical.
+Критический блокер (REV-001) закрыт; suite **55/0-warning**. Продукт функционально завершён, и **качество/поддерживаемость** в основном закрыто: дублирование ×10 brand-логики — P2-2 `7baf44d`; multi-brand гонки — P1-3 `e83bdb9` (+ REV-102c consent/exclusion `08819f0`); updater pre-release — P1 `f79c2bc`; reversibility-разрывы (per-brand сессии, install-path бэкап, file-манифест, policy clobber) — REV-104/106/107/108. Остаток — **только читаемость**: giant-диспетчер `_remove_one` (360 строк, ловится `check_finding_coverage.py` в CI) и mailru как structural outlier (задокументирован, не баг). Никаких новых Critical.
